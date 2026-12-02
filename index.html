@@ -1,0 +1,1777 @@
+<!doctype html>
+<!--
+  Delimitation Calculator 2026
+  © 2026 Content Mind AI. All rights reserved. Developed by Dr Dhirendra Bagri.
+  Design, text and code are copyrighted. Underlying PRS / ECI / Census figures are public data.
+-->
+<html lang="hi" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Dr Dhirendra Bagri" />
+    <meta name="copyright" content="© 2026 Content Mind AI" />
+    <title>Delimitation Calculator 2026 · Content Mind AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap"
+    />
+    <style>
+/* Hark's design tokens and component styles. Each component's rules follow its @component comment. style-gates: data */
+
+/* @component foundations */
+/* Every component switches layout at one of three widths: 600px, below which a page takes a phone's
+   spacing; 761px, from which two-up components (stats, checklists, pairs) sit side by side; and 900px,
+   from which heads, steps, timelines, cards and the hero's callout take their desktop layout. Media
+   queries cannot read custom properties, so each query writes one side of those widths, and
+   TestKitStylesheetsShareThreeBreakpoints holds every kit file to them. */
+:root {
+  color-scheme: light dark;
+
+  --text-primary: light-dark(#1d1d1f, #f5f5f7);         /* body text */
+  --text-secondary: light-dark(#636366, #a1a1a6);       /* supporting grey text */
+  --text-tertiary: light-dark(#1d1d1f4d, #f5f5f74d);    /* hollow dots, faint marks; never body text */
+  --text-primary-on: light-dark(#f5f5f7, #1d1d1f);      /* text on --fill-primary */
+  --text-secondary-on: light-dark(#aeaeb2, #5c5c60);    /* grey text on --fill-primary */
+  --fill-primary: light-dark(#1d1d1f, #f5f5f7);         /* the strong fill: solid chips, the nav, the badge */
+  --fill-primary-on: light-dark(#f5f5f7, #1d1d1f);      /* the page background */
+  --fill-secondary: light-dark(#1d1d1f80, #f5f5f780);
+  --fill-tertiary: light-dark(#e8e8ea, #2a2a2d);        /* the grey card, panel and row tint */
+  --fill-segment: light-dark(#3a3a3c, #e2e2e4);         /* the nav's tab track */
+  --fill-system-green: #00a665;                         /* status: done, ready */
+  --fill-system-orange: #ff4d00;                        /* status: now, current */
+  --fill-system-red: light-dark(#da2f35, #f1555b);      /* status: blocked, error */
+  --transparent-primary: light-dark(#1d1d1f4d, #f5f5f74d);
+  --stroke-primary: light-dark(#1d1d1f24, #f5f5f724);   /* strong hairline */
+  --stroke-secondary: light-dark(#1d1d1f12, #f5f5f712); /* faint hairline between rows */
+  --stroke-primary-on: light-dark(#f5f5f71a, #1d1d1f1a);
+  --stroke-composer: light-dark(#f5f5f780, #1d1d1f80);  /* the callout's glass edge */
+  --stroke-system-orange: #ff4d0026;
+  --hover-wash: light-dark(#1d1d1f0d, #f5f5f70d);
+  --hover-wash-primary-on: light-dark(#f9f9fa26, #1d1d1f14);
+
+  /* The hero is light text over a dark photo in both themes. */
+  --hero-surface: #161f39;
+  --hero-text: #f5f5f7;
+  --hero-text-muted: #f5f5f7cc;
+  --hero-scrim-strong: rgb(22 31 57 / 0.78);
+  --hero-scrim-soft: rgb(22 31 57 / 0.3);
+  --hero-scrim-side: rgb(22 31 57 / 0.45);
+  --hero-glass: rgb(22 31 57 / 0.42);
+  --hero-glass-faint: rgb(22 31 57 / 0.35);
+  --hero-glass-stroke: rgb(245 245 247 / 0.28);
+
+  --mat-regular: light-dark(rgb(255 255 255 / 0.56), rgb(29 29 31 / 0.55));
+  --mat-thin: light-dark(rgb(255 255 255 / 0.22), rgb(29 29 31 / 0.4));
+  --mat-agent: light-dark(rgb(255 255 255 / 0.84), rgb(29 29 31 / 0.66));
+  --mat-inverse: color-mix(in srgb, var(--fill-primary) 86%, transparent);  /* the nav: dark on light, light on dark */
+  --hark-blur: blur(50px) saturate(1.6);
+  --hark-shadow: 0 8px 40px #1d1d1f1f;
+
+  --sans: "GT Standard", "GT Standard L", "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --lh: 1.3;                                            /* every text style is 130% */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 600;
+  --size-caption: 12px;                                 /* the smallest text allowed */
+  --size-meta: 13px;
+  --size-small: 14px;
+  --size-body: 15px;
+  --size-prose: 16px;
+  --size-heading: 20px;
+  --size-figure: clamp(24px, 3vw, 32px);
+  --size-title: clamp(26px, 3vw, 32px);
+  --size-display: clamp(34px, 5vw, 48px);
+  --size-lede: clamp(16px, 1.7vw, 20px);
+
+  --type-caption: var(--weight-regular) var(--size-caption)/var(--lh) var(--sans);
+  --type-tag: var(--weight-medium) var(--size-caption)/var(--lh) var(--sans);
+  --type-small: var(--weight-regular) var(--size-small)/var(--lh) var(--sans);
+  --type-label: var(--weight-medium) var(--size-small)/var(--lh) var(--sans);
+  --type-body: var(--weight-regular) var(--size-body)/var(--lh) var(--sans);
+  --type-body-strong: var(--weight-medium) var(--size-body)/var(--lh) var(--sans);
+  --type-heading: var(--weight-medium) var(--size-heading)/var(--lh) var(--sans);
+  --type-lede: var(--weight-medium) var(--size-lede)/var(--lh) var(--sans);
+  --type-figure: var(--weight-regular) var(--size-figure)/var(--lh) var(--sans);
+  --type-title: var(--weight-regular) var(--size-title)/var(--lh) var(--sans);
+  --type-display: var(--weight-medium) var(--size-display)/var(--lh) var(--sans);
+  --type-numeral: var(--weight-regular) 48px/1 var(--sans);
+
+  --r-s: 12px;
+  --r-m: 16px;
+  --r-l: 24px;
+  --r-xl: 32px;
+  --r-pill: 100px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-quick: 160ms;
+
+  --page-max: 1120px;
+  --gutter: clamp(16px, 3vw, 32px);                     /* the page's side padding */
+  --tap: 44px;                                          /* the smallest touch target */
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+/* The page keeps its own bounce but never hands a fling on: a page is framed in Hark's /site
+   page, and a fling past its top would otherwise carry on into that page and drag the frame down. */
+html, body { overscroll-behavior-y: contain; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* The page background lives on body and html stays transparent, so the browser paints the whole
+   canvas, and the band a bounce reveals, in body's color, including a page's own override of it. */
+body {
+  margin: 0;
+  background: var(--fill-primary-on);
+  color: var(--text-primary);
+  font: var(--type-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+figure { margin-inline: 0; }
+a { color: inherit; }
+b, strong { font-weight: var(--weight-bold); }
+p { margin: 0; text-wrap: pretty; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+small { font-size: max(var(--size-caption), 0.85em); }
+.sub { color: var(--text-secondary); }
+
+:focus-visible { outline: 2px solid var(--fill-primary); outline-offset: 3px; border-radius: 6px; }
+
+/* @component page */
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+  padding-block: 12px 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+
+.glass {
+  background: var(--mat-inverse);
+  -webkit-backdrop-filter: var(--hark-blur);
+  backdrop-filter: var(--hark-blur);
+  border: 1px solid var(--stroke-primary-on);
+}
+.nav {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  z-index: 20;
+  justify-self: center;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: var(--r-pill);
+  box-shadow: var(--hark-shadow);
+}
+.nav :focus-visible { outline-color: var(--fill-primary-on); }
+.seg {
+  display: flex;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: var(--r-pill);
+  background: var(--fill-segment);
+}
+.seg::-webkit-scrollbar { display: none; }
+.seg a {
+  flex: none;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  font: var(--type-label);
+  color: var(--text-secondary-on);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.seg a:hover { color: var(--text-primary-on); }
+/* The active tab carries its own fill so its text is measured against it. */
+.seg a[aria-current="true"] { background: var(--fill-primary-on); color: var(--text-primary); }
+.theme-btn {
+  flex: none;
+  width: 36px; height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hover-wash-primary-on);
+  color: var(--text-primary-on);
+  cursor: pointer;
+}
+.theme-btn:hover { box-shadow: inset 0 0 0 100px var(--hover-wash-primary-on); }
+.theme-btn::before { content: ""; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; background: linear-gradient(to right, light-dark(currentColor, transparent) 50%, light-dark(transparent, currentColor) 50%); }
+@media (max-width: 599px) {
+  .seg a { display: flex; align-items: center; min-height: var(--tap); }
+  .theme-btn { width: var(--tap); height: var(--tap); }
+}
+
+/* @component footer */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--stroke-secondary);
+  font-size: var(--size-small);
+  color: var(--text-secondary);
+}
+.foot strong { color: var(--text-primary); }
+.foot nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.foot nav a {
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--fill-tertiary);
+  color: var(--text-primary);
+  font: var(--type-tag);
+  text-decoration: none;
+}
+.foot nav a:hover { box-shadow: inset 0 0 0 100px var(--hover-wash); }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--r-xl);
+  background: var(--fill-primary);
+  color: var(--text-primary-on);
+  box-shadow: var(--hark-shadow);
+  font: var(--weight-medium) var(--size-body)/1.1 var(--sans);
+  text-decoration: none;
+}
+.badge:hover { box-shadow: var(--hark-shadow), inset 0 0 0 100px var(--hover-wash-primary-on); }
+.hark-mark { display: inline-grid; place-items: center; }
+.hark-mark svg { display: block; }
+@media (max-width: 599px) {
+  .foot nav a { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); }
+  .badge { min-height: var(--tap); }
+}
+
+/* @component chip */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border-radius: var(--r-pill);
+  font: var(--type-tag);
+  max-width: 100%;
+  background: var(--fill-tertiary);
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+.chip::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: inset 0 0 0 1.5px var(--text-tertiary);
+}
+.chip--solid { background: var(--fill-primary); color: var(--text-primary-on); }
+.chip--solid::before { background: var(--fill-system-green); box-shadow: none; }
+td .chip { white-space: nowrap; }
+/* @component dot */
+.dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font: var(--type-tag);
+  color: var(--text-primary);
+}
+.dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--fill-system-green); }
+tbody th .dot { display: flex; width: fit-content; }
+/* @component pill */
+.pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  background: var(--fill-tertiary);
+  color: var(--text-secondary);
+  font: var(--type-tag);
+  white-space: normal;
+  vertical-align: 1px;
+}
+/* @component button, link and links */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 12px;
+  border-radius: var(--r-s);
+  background: var(--fill-primary-on);
+  color: var(--text-primary);
+  border: 1px solid var(--stroke-primary);
+  font: var(--type-tag);
+  text-decoration: none;
+  max-width: 100%;
+  transition: box-shadow var(--dur-quick) ease;
+}
+.btn:hover { box-shadow: inset 0 0 0 100px var(--hover-wash); }
+.btn[target="_blank"]::after { content: "\2197"; font-size: 11px; color: var(--text-secondary); }
+.link {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--stroke-primary);
+  text-underline-offset: 3px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.link:hover { text-decoration-color: currentColor; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (pointer: coarse), (max-width: 599px) { .btn { min-height: var(--tap); padding-inline: 14px; } }
+
+/* A button that asks Hark is the page's primary capsule. Once it sends, Hark
+   writes a check and "Sent to Hark" into it, and it turns secondary. A press
+   that does not send shows a short notice in place of its words for a moment. */
+.btn[data-hark-action] {
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--fill-primary);
+  color: var(--text-primary-on);
+  font: var(--type-body-strong);
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: box-shadow var(--dur-quick) ease, transform var(--dur-quick) ease;
+}
+.btn[data-hark-action]:hover { box-shadow: inset 0 0 0 100px var(--hover-wash-primary-on); }
+.btn[data-hark-action]:active { transform: scale(0.97); }
+.btn[data-hark-action] svg { flex: none; }
+.btn[data-hark-action][data-hark-state="sent"] { background: var(--fill-tertiary); color: var(--text-primary); box-shadow: none; }
+
+[data-hark-action][data-hark-state="sending"] { opacity: 0.6; pointer-events: none; }
+[data-hark-action][data-hark-state="sent"] { pointer-events: none; cursor: default; }
+@media (max-width: 599px) {
+  .link { display: inline-flex; align-items: center; min-width: var(--tap); min-height: var(--tap); margin: -13px 0; vertical-align: middle; }
+}
+/* @component text and fineprint */
+.prose { display: grid; gap: 12px; max-width: 68ch; font-size: var(--size-prose); }
+.fineprint { font-size: var(--size-small); color: var(--text-secondary); max-width: 70ch; }
+/* @component hero */
+.hero {
+  position: relative;
+  min-height: clamp(320px, 46vh, 480px);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  color: var(--hero-text);
+  isolation: isolate;
+  box-shadow: var(--hark-shadow);
+  background: var(--hero-surface);
+}
+/* Without a photo the hero is as tall as its copy, so the callout sits beside the copy instead of over it. */
+.hero:not(:has(.hero__img)) { min-height: 0; background: var(--hero-surface) center / cover no-repeat; }
+.hero:not(:has(.hero__img))::after { background: linear-gradient(to right, var(--hero-scrim-side) 0%, transparent 60%); }
+@media (min-width: 900px) {
+  .hero:not(:has(.hero__img)) > .callout { position: static; flex: none; align-self: flex-start; margin: clamp(16px, 2.4vw, 24px) clamp(16px, 2.4vw, 24px) clamp(16px, 2.4vw, 24px) auto; }
+}
+.hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 60%;
+  z-index: -2;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, var(--hero-scrim-strong) 0%, var(--hero-scrim-soft) 42%, transparent 66%),
+    linear-gradient(to right, var(--hero-scrim-side) 0%, transparent 60%);
+}
+.hero__copy {
+  display: grid;
+  gap: 14px;
+  max-width: 40rem;
+  padding: clamp(24px, 4vw, 48px);
+  padding-bottom: clamp(28px, 3.4vw, 44px);
+}
+.hero__eyebrow {
+  justify-self: start;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--hero-glass);
+  border: 1px solid var(--hero-glass-stroke);
+  -webkit-backdrop-filter: var(--hark-blur);
+  backdrop-filter: var(--hark-blur);
+  font: var(--type-label);
+}
+.hero h1 { font: var(--type-display); letter-spacing: 0; }
+.hero h1 em { font-style: normal; }
+.hero__sub { font: var(--type-lede); max-width: 34ch; }
+.hero__meta { font-size: var(--size-small); color: var(--hero-text-muted); }
+.hero__credit {
+  position: absolute;
+  right: clamp(20px, 3vw, 32px);
+  bottom: 16px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--hero-glass-faint);
+  -webkit-backdrop-filter: var(--hark-blur);
+  backdrop-filter: var(--hark-blur);
+  font: var(--type-caption);
+  color: var(--hero-text-muted);
+}
+/* A callout overlays the photo's top corner, so the hero keeps room for it above the copy. */
+@media (min-width: 900px) { .hero:has(> .callout) { min-height: clamp(420px, 56vh, 560px); } }
+.hero > .callout {
+  position: absolute;
+  top: clamp(16px, 2.4vw, 24px);
+  right: clamp(16px, 2.4vw, 24px);
+  width: min(320px, calc(100% - 32px));
+}
+@media (max-width: 899px) {
+  .hero { flex-direction: column; justify-content: flex-end; align-items: stretch; min-height: 0; }
+  .hero__img { object-position: 22% 50%; }
+  .hero__copy { padding-top: 140px; padding-bottom: 28px; }
+  .hero:not(:has(.hero__img)) .hero__copy { padding-top: clamp(24px, 4vw, 48px); }
+  .hero__credit { top: 16px; right: 16px; bottom: auto; }
+  .hero > .callout { position: static; width: auto; margin: 0 12px 12px; }
+}
+/* On a phone the title starts higher, so the first screen reaches the stats. */
+@media (max-width: 599px) { .hero__copy { padding-top: 88px; padding-bottom: 20px; } }
+/* @component callout */
+.callout {
+  max-width: 420px;
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px 18px;
+  border-radius: var(--r-l);
+  background: var(--mat-agent);
+  -webkit-backdrop-filter: var(--hark-blur);
+  backdrop-filter: var(--hark-blur);
+  border: 1px solid var(--stroke-composer);
+  box-shadow: var(--hark-shadow);
+  color: var(--text-primary);
+  font-size: var(--size-small);
+}
+.callout__head { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-weight: var(--weight-medium); }
+.callout__head svg { color: var(--text-primary); }
+.callout__lead { font-size: var(--size-body); }
+.callout .fineprint { font-size: var(--size-caption); }
+.callout .btn { justify-self: start; }
+/* @component stats */
+.stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding-top: 8px; }
+.stat {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 4px;
+  padding: 12px 24px;
+  border-left: 1px solid var(--stroke-secondary);
+}
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat__fig { font: var(--type-figure); font-variant-numeric: tabular-nums; }
+.stat__label { font-size: var(--size-small); color: var(--text-secondary); }
+@media (max-width: 760px) {
+  .stats { grid-auto-flow: row; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; padding-top: 0; }
+  .stat { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; gap: 12px; padding: 14px 0; border-left: 0; border-top: 1px solid var(--stroke-secondary); }
+  .stat:first-child { border-top: 0; }
+}
+/* On a phone the stats sit two to a row, figure over label. */
+@media (max-width: 599px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0; }
+  .stat { grid-column: auto; grid-template-columns: none; gap: 2px; padding: 12px 0; }
+  .stat:nth-child(2) { border-top: 0; }
+  .stat:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--stroke-secondary); }
+  .stat__fig { font-size: 26px; line-height: 1.15; }
+  .stat__label { font-size: var(--size-caption); }
+}
+/* @component section */
+.section {
+  padding-block: clamp(40px, 6vw, 72px) clamp(16px, 2vw, 24px);
+  border-top: 1px solid var(--stroke-secondary);
+  scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 72px); /* Clears the sticky .nav: its top offset plus its tallest height, 56px. */
+  min-width: 0;
+}
+.section > * + * { margin-top: clamp(20px, 2.4vw, 28px); }
+.section > .head + * { margin-top: 0; }
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 10px 40px;
+  align-items: end;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+.head__eyebrow { grid-column: 1 / -1; font: var(--type-label); color: var(--text-secondary); }
+.head h2 { font: var(--type-title); }
+.head__sub { justify-self: end; font-size: var(--size-body); color: var(--text-secondary); max-width: 44ch; text-align: right; }
+@media (max-width: 899px) { .head { grid-template-columns: 1fr; } .head__sub { justify-self: start; text-align: left; } }
+/* @component table */
+.table-wrap { margin-inline: -12px; padding-inline: 12px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font: var(--type-small); font-variant-numeric: tabular-nums; }
+caption { text-align: left; font: var(--type-caption); color: var(--text-secondary); padding: 0 0 10px; }
+th, td { text-align: left; vertical-align: top; padding: 12px; border-bottom: 1px solid var(--stroke-secondary); }
+th:first-child, td:first-child { padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+thead th {
+  font: var(--type-tag);
+  color: var(--text-secondary);
+  border-bottom-color: var(--stroke-primary);
+  padding-top: 0;
+  padding-bottom: 8px;
+  white-space: nowrap;
+}
+tbody th { font-weight: var(--weight-bold); }
+tbody tr:last-child > * { border-bottom: 0; }
+.rowhead { white-space: nowrap; }
+td small, th small { display: block; font: var(--type-caption); color: var(--text-secondary); margin-top: 2px; }
+td.num { font-weight: var(--weight-bold); white-space: nowrap; }
+td.num small { white-space: normal; }
+.muted { color: var(--text-secondary); }
+tr.is-highlight > * { background: var(--fill-tertiary); }
+tr.is-highlight > :first-child { box-shadow: -12px 0 var(--fill-tertiary); }
+tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
+.after-table { margin-top: 20px; padding-inline: 12px; }
+@media (max-width: 599px) {
+  .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap th, .table-wrap td { display: block; }
+  .table-wrap thead { display: none; }
+  .table-wrap caption { display: block; text-align: left; }
+  /* A row is its name on top, then its cells wrapped three or four to a line, each label over its value. */
+  .table-wrap tbody tr { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 14px 0; border-bottom: 1px solid var(--stroke-secondary); }
+  .table-wrap tbody tr.is-highlight { margin-inline: -12px; padding-inline: 12px; background: var(--fill-tertiary); }
+  .table-wrap tbody tr.is-highlight > * { background: none; box-shadow: none; }
+  .table-wrap tbody tr > * { border-bottom: 0; padding: 0; }
+  .table-wrap tbody tr > th { flex: 1 0 100%; }
+  .table-wrap tbody td.is-empty { display: none; }
+  .table-wrap tbody td[data-label]::before { content: attr(data-label); display: block; color: var(--text-secondary); font-size: var(--size-caption); font-weight: var(--weight-regular); line-height: 1.3; }
+  .table-wrap tbody td:has(> .link:only-child) { align-self: end; }
+  .table-wrap tbody td:has(> .link:only-child)::before { display: none; }
+  .rowhead { white-space: normal; }
+}
+/* @component compare */
+.compare { margin-inline: -12px; overflow-x: auto; scroll-snap-type: x mandatory; }
+.compare table { table-layout: fixed; min-width: calc(var(--compare-cols, 3) * 200px); }
+.compare th, .compare td { scroll-snap-align: start; padding-inline: 12px; }
+.compare thead th { font: var(--type-body-strong); color: var(--text-primary); white-space: normal; padding-top: 0; padding-bottom: 14px; border-bottom-color: var(--stroke-secondary); }
+/* On light tiles a white product backdrop blends into the grey. */
+.compare__media { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; width: 100%; aspect-ratio: 4 / 3; max-height: 240px; margin: 0 0 12px; padding: 16px; border-radius: var(--r-m); background: var(--fill-tertiary); }
+.compare__media img { max-width: 100%; max-height: 100%; mix-blend-mode: multiply; }
+/* A photo of a place or a room fills its frame instead of fitting whole. */
+.compare .compare__media.compare__media--photo { padding: 0; overflow: hidden; background: var(--fill-tertiary); }
+.compare .compare__media.compare__media--photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; mix-blend-mode: normal; }
+.compare thead th > .chip { display: flex; width: fit-content; margin-top: 8px; }
+.compare:has(.compare__media) thead th:not(:has(.compare__media))::before { content: ""; display: block; width: 100%; aspect-ratio: 4 / 3; max-height: 240px; margin-bottom: 12px; border-radius: var(--r-m); background: var(--fill-tertiary); }
+:root[data-theme="dark"] .compare__media img { mix-blend-mode: normal; border-radius: var(--r-s); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .compare__media img { mix-blend-mode: normal; border-radius: var(--r-s); } }
+/* The header column shrinks to nothing on screen but stays in the table, so screen readers keep each value's row header. */
+.js .compare tbody th[scope="row"], .js .compare thead td:first-child { width: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.js .compare td[data-label]::before { content: attr(data-label); content: attr(data-label) / ""; display: block; margin-bottom: 4px; font: var(--type-caption); color: var(--text-secondary); }
+/* On a phone two options show side by side, and the rest are a swipe away. */
+@media (max-width: 599px) { .compare table { min-width: calc(var(--compare-cols, 3) * 46vw); } .compare th, .compare td { padding-inline: 8px; } }
+/* @component steps */
+.step {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) minmax(220px, 0.78fr);
+  gap: 16px 28px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--stroke-secondary);
+}
+.step > * { min-width: 0; }
+.steps > .step:last-child { border-bottom: 0; }
+.step p + p { margin-top: 8px; }
+.step__num { font: var(--type-numeral); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.step__eyebrow { margin-top: 8px; font: var(--type-label); color: var(--text-secondary); }
+.step h3 { font: var(--type-heading); margin-bottom: 12px; }
+.step__pills { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.step__pills li {
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--stroke-primary);
+  font-size: var(--size-meta);
+  color: var(--text-secondary);
+  max-width: 100%;
+}
+.step__pills b { color: var(--text-primary); font-weight: var(--weight-bold); }
+.step__panel {
+  align-self: start;
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: var(--r-m);
+  background: var(--fill-tertiary);
+  font-size: var(--size-small);
+}
+.step__panel dt { font-size: var(--size-caption); color: var(--text-secondary); margin-bottom: 2px; }
+.step__panel dd { margin: 0 0 12px; }
+.step__panel dd:last-child { margin-bottom: 0; }
+.step__panel .fineprint { display: block; margin-top: 6px; font-size: var(--size-caption); }
+.step__panel .btn { margin-top: 8px; }
+.step__figure { grid-column: 2 / span 2; margin: 0; }
+.step__figure img { width: 100%; height: clamp(200px, 26vw, 320px); object-fit: cover; border-radius: var(--r-m); }
+.step__figure figcaption { font-size: var(--size-caption); color: var(--text-secondary); padding-top: 10px; }
+@media (min-width: 900px) {
+  .step:not(:has(> .step__panel)) { grid-template-columns: 112px minmax(0, 1fr); }
+  .step:not(:has(> .step__panel)) > .step__figure { grid-column: 2; }
+}
+@media (max-width: 899px) {
+  .step { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .step__figure { grid-column: 1; }
+  .step__intro { display: flex; align-items: baseline; gap: 14px; }
+  .step__num { font-size: 40px; }
+  .step__eyebrow { margin-top: 0; }
+}
+/* @component checklist */
+.checklist { display: grid; grid-template-columns: minmax(0, 1.4fr) auto minmax(0, 1fr); column-gap: 20px; list-style: none; margin: 0; padding: 0; }
+.checklist:not(:has(.checklist__note)) { grid-template-columns: minmax(0, 1fr) auto; }
+.checklist > li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: 8px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--stroke-secondary);
+}
+.checklist > li:last-child { border-bottom: 0; }
+.checklist__item { grid-column: 1; font-weight: var(--weight-bold); }
+.checklist > li > .chip { grid-column: 2; justify-self: start; }
+.checklist:not(:has(.checklist__note)) > li > .chip { justify-self: end; }
+.checklist__item small { display: block; font-weight: var(--weight-regular); font-size: var(--size-caption); color: var(--text-secondary); margin-top: 2px; }
+.checklist__note { grid-column: 3; font-size: var(--size-small); color: var(--text-secondary); }
+.checklist > li.is-done .checklist__item { text-decoration: line-through; text-decoration-color: var(--text-tertiary); }
+/* A row's own button sits in a last column, so each booking is pressed where it is listed. */
+.checklist:has(> li > .btn) { grid-template-columns: minmax(0, 1.4fr) auto minmax(0, 1fr) auto; }
+.checklist:has(> li > .btn):not(:has(.checklist__note)) { grid-template-columns: minmax(0, 1fr) auto auto; }
+.checklist > li > .btn { grid-column: -2; justify-self: end; }
+.checklist > li > .btn[data-hark-action] { min-height: 36px; padding: 0 16px; font: var(--type-label); white-space: nowrap; }
+@media (max-width: 760px) {
+  .checklist, .checklist:has(> li > .btn), .checklist:has(> li > .btn):not(:has(.checklist__note)) { grid-template-columns: minmax(0, 1fr) auto; }
+  .checklist > li > .chip { justify-self: end; }
+  .checklist__note { grid-column: 1 / -1; }
+  .checklist > li:has(> .btn) > .checklist__note { grid-column: 1; }
+  .checklist > li > .btn { grid-column: 2; justify-self: end; }
+}
+/* @component breakdown */
+.breakdown { max-width: 720px; }
+@media (min-width: 900px) { .section > .breakdown, .section > .aside { max-width: calc((100% - 40px) * 1.65 / 2.65); } }
+.breakdown dl { margin: 0; }
+.breakdown .row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--stroke-secondary);
+}
+.breakdown dt { font-size: var(--size-body); }
+.breakdown dt small { display: block; color: var(--text-secondary); font-size: var(--size-meta); margin-top: 2px; }
+.breakdown dd { margin: 0; font-weight: var(--weight-bold); font-size: var(--size-body); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.breakdown .row--total {
+  margin-top: -1px;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--stroke-primary);
+  border-bottom: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.breakdown .row--total dt { font: var(--type-body-strong); }
+.breakdown .row--total dd { font: var(--type-figure); white-space: normal; }
+.breakdown .fineprint { margin-top: 16px; }
+/* @component pair */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.pair:has(> :is(.callout, .aside):last-child) { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); column-gap: 40px; }
+.pair > .callout { max-width: none; }
+@media (max-width: 760px) { .pair, .pair:has(> :is(.callout, .aside):last-child) { grid-template-columns: minmax(0, 1fr); } }
+/* @component timeline */
+.timeline { display: grid; grid-template-columns: 210px minmax(0, 1fr) auto; column-gap: 28px; list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
+.timeline > li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: 8px;
+  align-items: start;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--stroke-secondary);
+}
+.timeline > li:first-child { padding-top: 0; }
+.timeline > li:last-child { border-bottom: 0; padding-bottom: 0; }
+.timeline__when { display: flex; align-items: baseline; gap: 12px; font-weight: var(--weight-bold); }
+.timeline__when::before {
+  content: "";
+  width: 8px; height: 8px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--text-tertiary);
+  transform: translateY(-1px);
+}
+.timeline > li.is-current .timeline__when::before { background: var(--fill-system-orange); box-shadow: 0 0 0 4px var(--stroke-system-orange); }
+.timeline > li > p:has(> .chip:only-child) { justify-self: end; }
+.timeline__what ul { margin: 0; padding-left: 18px; }
+.timeline__what li { margin-bottom: 4px; }
+.timeline__what li:last-child { margin-bottom: 0; }
+.timeline__what p + p { margin-top: 6px; }
+@media (max-width: 899px) {
+  .timeline { grid-template-columns: minmax(0, 1fr); }
+  .timeline > li > p:has(> .chip:only-child) { justify-self: start; }
+  .timeline__what, .timeline > li > p:last-child { padding-left: 20px; }
+}
+/* @component cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.cards:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards > div { padding: 22px 24px; border-radius: var(--r-m); background: var(--fill-tertiary); }
+.cards h3 { font: var(--type-heading); margin-bottom: 10px; }
+.cards ul { margin: 0; padding: 0; list-style: none; }
+.cards li { padding: 10px 0; border-bottom: 1px solid var(--stroke-secondary); }
+.cards li:last-child { border-bottom: 0; padding-bottom: 0; }
+.cards .quote { font: var(--type-heading); margin-bottom: 8px; text-wrap: balance; }
+@media (max-width: 899px) { .cards { grid-template-columns: 1fr; } }
+@media (max-width: 599px) { .cards { gap: 12px; } .cards > div { padding: 18px; } .cards h3 { margin-bottom: 4px; } }
+/* @component aside */
+.aside {
+  max-width: 62ch;
+  padding: 20px 22px;
+  border: 1.5px dashed var(--stroke-primary);
+  border-radius: var(--r-m);
+}
+.aside h3 { font: var(--type-heading); margin-bottom: 6px; }
+/* @component chart */
+.chart { margin-bottom: 8px; padding: 20px 20px 12px; border-radius: var(--r-m); background: var(--fill-tertiary); overflow-x: auto; }
+.chart__cap { font-size: var(--size-caption); color: var(--text-secondary); margin-bottom: 12px; }
+/* @component figure */
+.band { margin-inline: 0; margin-bottom: 0; }
+.band img { width: 100%; height: clamp(240px, 40vw, 520px); object-fit: cover; border-radius: var(--r-xl); }
+.band figcaption { font-size: var(--size-caption); color: var(--text-secondary); padding: 10px 4px 0; }
+.is-portrait img { width: auto; max-width: 100%; height: clamp(320px, 48vw, 560px); }
+
+</style>
+    <style>
+.hero:not(:has(.hero__img)) { background-image: url("data:image/webp;base64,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"); }
+
+</style>
+    <style>
+      /* Page theme per spec §5: navy, saffron, green, white; nothing under 14px. */
+      :root {
+        --fill-primary-on: #0b1220;
+        --fill-tertiary: #16213a;
+        --text-primary: #ffffff;
+        --text-secondary: #b8c0cf;
+        --fill-primary: #f5f5f7;
+        --text-primary-on: #0b1220;
+        --stroke-primary: #ffffff33;
+        --stroke-secondary: #ffffff1a;
+        --hero-surface: #101b35;
+        --size-caption: 14px;
+        --size-meta: 14px;
+        --sans: "Geist", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+        --x-saffron: #ff9933;
+        --x-green: #138808;
+        --x-green-text: #5ccf66;
+        --x-blue: #4c8dff;
+        --x-grey: #6b7486;
+        --x-red: #ff6b6b;
+      }
+      body { background: #0b1220; }
+      .x-head {
+        position: sticky; top: 0; z-index: 30;
+        display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+        margin-inline: calc(var(--gutter) * -1); padding: 10px var(--gutter);
+        background: color-mix(in srgb, #0b1220 92%, transparent);
+        -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur);
+        border-bottom: 1px solid var(--stroke-secondary);
+      }
+      .x-logo { font: var(--type-heading); font-weight: var(--weight-bold); display: flex; align-items: center; gap: 8px; text-decoration: none; }
+      .x-logo i { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--x-saffron) 50%, var(--x-green) 50%); }
+      .x-tools { display: flex; align-items: center; gap: 8px; }
+      .x-seg { display: inline-flex; border: 1px solid var(--stroke-primary); border-radius: var(--r-pill); padding: 3px; }
+      .x-seg button {
+        min-height: 38px; min-width: 44px; padding: 0 12px; border: 0; border-radius: var(--r-pill);
+        background: none; color: var(--text-secondary); font: var(--type-label); cursor: pointer;
+      }
+      .x-seg button[aria-pressed="true"] { background: var(--x-saffron); color: #0b1220; }
+      button.btn { cursor: pointer; font: var(--type-label); }
+      .x-btn-main { background: var(--x-saffron); color: #0b1220; border-color: var(--x-saffron); }
+      .x-btn-main:hover { box-shadow: inset 0 0 0 100px #ffffff26; }
+
+      /* Hero counter */
+      .x-counter { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 16px; }
+      .x-counter b { font: var(--weight-medium) clamp(64px, 12vw, 120px)/1 var(--sans); font-variant-numeric: tabular-nums; }
+      .x-counter b.x-to { color: var(--x-saffron); }
+      .x-counter span { font: var(--type-heading); color: var(--hero-text-muted); }
+      .x-tagline { font: var(--type-lede); font-style: italic; color: var(--x-saffron); }
+
+      /* Facts */
+      .x-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); counter-reset: f; }
+      .x-facts li { counter-increment: f; background: var(--fill-tertiary); border-radius: var(--r-m); padding: 16px 18px; display: grid; grid-template-columns: auto 1fr; gap: 12px; font-size: var(--size-prose); }
+      .x-facts li::before { content: counter(f); font: var(--type-heading); color: var(--x-saffron); font-variant-numeric: tabular-nums; min-width: 1.4em; }
+      .x-facts b { color: var(--x-saffron); font-weight: var(--weight-bold); }
+
+      /* Calculator */
+      .x-pick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 10px; max-width: 720px; }
+      .x-pick label { grid-column: 1 / -1; font: var(--type-label); color: var(--text-secondary); }
+      .x-pick input, .x-pick select {
+        min-height: 52px; width: 100%; padding: 0 14px; border-radius: var(--r-s);
+        border: 1px solid var(--stroke-primary); background: var(--fill-tertiary); color: var(--text-primary);
+        font: var(--weight-medium) 17px/1.2 var(--sans);
+      }
+      .x-pick select { border-color: var(--x-saffron); }
+      .x-pick select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+      @media (max-width: 599px) { .x-pick { grid-template-columns: minmax(0, 1fr); } }
+      .x-logo { min-height: var(--tap); }
+      .x-seg button { min-height: var(--tap); }
+      .main, .section, .x-chart, .x-panel, .x-gm > * { min-width: 0; }
+      .x-statename, .x-tile, .x-verdict { overflow-wrap: anywhere; }
+      .x-statename { font: var(--type-display); margin-top: 20px; }
+      .x-tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+      .x-tile { background: var(--fill-tertiary); border-radius: var(--r-l); padding: 18px; display: grid; gap: 8px; align-content: start; border-top: 4px solid var(--x-grey); transition: opacity var(--dur-quick) ease; }
+      .x-tile--bill { border-top-color: var(--x-saffron); }
+      .x-tile--pop { border-top-color: var(--x-green); }
+      .x-tile--vs { border-top-color: var(--x-blue); }
+      .x-tile__label { font: var(--type-label); color: var(--text-secondary); }
+      .x-tile__fig { font: var(--weight-medium) clamp(64px, 9vw, 96px)/1 var(--sans); font-variant-numeric: tabular-nums; }
+      .x-tile__note { font-size: var(--size-small); color: var(--text-secondary); }
+      .x-tile__fig.x-small { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; }
+      .x-verdict { font: var(--type-lede); padding: 14px 18px; border-radius: var(--r-m); border-left: 4px solid var(--x-grey); background: var(--fill-tertiary); }
+      .x-verdict.is-plus { border-left-color: var(--x-green); }
+      .x-verdict.is-plus b { color: var(--x-green-text); }
+      .x-verdict.is-minus { border-left-color: var(--x-red); }
+      .x-verdict.is-minus b { color: var(--x-red); }
+      .x-fade { animation: x-fade 420ms var(--ease-out); }
+      @keyframes x-fade { from { opacity: 0.25; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .x-fade { animation: none; } }
+
+      /* CSS bar charts */
+      .x-chart { position: relative; background: var(--fill-tertiary); border-radius: var(--r-l); padding: 20px 20px 40px; display: grid; gap: 14px; }
+      .x-chart__title { font: var(--type-label); color: var(--text-secondary); }
+      .x-bar { display: grid; grid-template-columns: minmax(84px, 9rem) minmax(0, 1fr) 3.2rem; gap: 12px; align-items: center; font-size: var(--size-small); }
+      .x-bar__track { height: 28px; border-radius: 8px; background: #ffffff0f; overflow: hidden; }
+      .x-bar__fill { height: 100%; border-radius: 8px; transition: width 600ms var(--ease-out); }
+      .x-bar__val { font-weight: var(--weight-bold); text-align: right; font-variant-numeric: tabular-nums; font-size: var(--size-body); }
+      .x-mark { position: absolute; right: 16px; bottom: 10px; font-size: var(--size-small); color: #9aa3b5; pointer-events: none; }
+      .x-stack { display: flex; height: 34px; border-radius: 8px; overflow: hidden; background: #ffffff0f; }
+      .x-stack span { display: grid; place-items: center; font: var(--type-label); color: #0b1220; transition: flex-grow 600ms var(--ease-out); min-width: 0; overflow: hidden; }
+      .x-stack .n { background: var(--x-saffron); }
+      .x-stack .o { background: var(--x-blue); }
+      .x-stack .x { background: var(--x-grey); color: #fff; }
+      .x-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: var(--size-small); color: var(--text-secondary); }
+      .x-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+      /* Risk meter */
+      .x-meter { position: relative; height: 18px; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--x-green) 0 33.3%, #c9a227 33.3% 66.6%, #e0452f 66.6%); }
+      .x-meter__pin { position: absolute; top: -8px; width: 6px; height: 34px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 3px #0b1220; transform: translateX(-50%); transition: left 600ms var(--ease-out); }
+      .x-meter__scale { display: flex; justify-content: space-between; font-size: var(--size-small); color: var(--text-secondary); }
+      .x-risk__level { font: var(--weight-medium) clamp(40px, 6vw, 64px)/1 var(--sans); }
+
+      /* Packing vs cracking */
+      .x-gm { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: start; }
+      @media (max-width: 760px) { .x-gm { grid-template-columns: minmax(0, 1fr); } }
+      .x-grid { display: grid; grid-template-columns: repeat(5, 52px); grid-template-rows: repeat(5, 52px); border: 3px solid #fff; border-radius: 6px; width: max-content; }
+      @media (max-width: 400px) { .x-grid { grid-template-columns: repeat(5, 46px); grid-template-rows: repeat(5, 46px); } }
+      .x-cell { display: grid; place-items: center; border: 0 solid #fff; transition: background 400ms ease, border-width 300ms ease; }
+      .x-cell i { width: 60%; aspect-ratio: 1; border-radius: 50%; }
+      .x-cell.o i { background: var(--x-saffron); }
+      .x-cell.b i { background: var(--x-blue); }
+      .x-cell.win-o { background: #ff993333; }
+      .x-cell.win-b { background: #4c8dff33; }
+      .x-plans { display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-plans button[aria-pressed="true"] { background: var(--x-saffron); color: #0b1220; border-color: var(--x-saffron); }
+      .x-score { font: var(--weight-medium) clamp(48px, 7vw, 72px)/1 var(--sans); font-variant-numeric: tabular-nums; }
+      .x-score .o { color: var(--x-saffron); }
+      .x-score .b { color: var(--x-blue); }
+
+      /* Rankings */
+      .x-rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+      .x-rank button {
+        width: 100%; min-height: 48px; display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 10px; align-items: center;
+        padding: 8px 14px; border-radius: var(--r-s); border: 1px solid var(--stroke-secondary); background: var(--fill-tertiary);
+        color: var(--text-primary); font: var(--type-body); text-align: left; cursor: pointer;
+      }
+      .x-rank button:hover { border-color: var(--x-saffron); }
+      .x-rank em { font-style: normal; color: var(--text-secondary); }
+      .x-rank strong { font-variant-numeric: tabular-nums; }
+      .x-up { color: var(--x-green-text); }
+      .x-down { color: var(--x-red); }
+      .x-panel { display: grid; gap: 12px; align-content: start; }
+      .x-panel h3 { font: var(--type-heading); }
+
+      /* Sortable table */
+      .x-sort { all: unset; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; min-height: 32px; font: var(--type-tag); color: var(--text-secondary); }
+      .x-sort[aria-sort] { color: var(--x-saffron); }
+      .x-table td, .x-table th { font-size: var(--size-small); }
+      .x-table tbody tr { cursor: pointer; }
+      .x-table tfoot th, .x-table tfoot td { font-weight: var(--weight-bold); border-top: 2px solid var(--stroke-primary); padding: 12px; }
+      .x-table tfoot th { padding-left: 0; }
+      @media (min-width: 600px) { .x-table thead th { position: sticky; top: 0; background: var(--fill-primary-on); } }
+      @media (max-width: 599px) { .x-table tfoot, .x-table tfoot tr { display: flex; flex-wrap: wrap; gap: 8px 20px; } .x-table tfoot td[data-label]::before { content: attr(data-label); display: block; color: var(--text-secondary); font-weight: var(--weight-regular); } .x-table tfoot th, .x-table tfoot td { padding: 0; border: 0; } }
+
+      /* Share */
+      .x-share textarea { width: 100%; min-height: 96px; padding: 12px; border-radius: var(--r-s); border: 1px solid var(--stroke-primary); background: var(--fill-tertiary); color: var(--text-primary); font: var(--type-body); }
+      .x-wa { background: var(--x-green); border-color: var(--x-green); color: #fff; }
+      .x-toast { font-size: var(--size-small); color: var(--x-green-text); min-height: 1.3em; }
+
+      .x-insight { display: grid; gap: 8px; }
+      .x-insight .x-big { font: var(--type-display); font-variant-numeric: tabular-nums; }
+      .x-sources { padding-left: 1.2em; display: grid; gap: 8px; font-size: var(--size-body); }
+      .x-sources li, .x-sources a { overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
+      .x-sources .link { display: inline; }
+      .stat__fig { overflow-wrap: anywhere; }
+
+      /* Presentation mode */
+      .x-exit { display: none; position: fixed; right: 16px; top: 16px; z-index: 40; }
+      body.x-present .x-head, body.x-present .foot { display: none; }
+      body.x-present .x-exit { display: inline-flex; }
+      .x-keys { display: none; position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40; padding: 8px 14px; border-radius: var(--r-pill); background: var(--fill-tertiary); font-size: var(--size-small); color: var(--text-secondary); }
+      body.x-present .x-keys { display: block; }
+      .foot p { font-size: var(--size-small); }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="x-head">
+        <a class="x-logo" href="#top"><i aria-hidden="true"></i>Content Mind AI</a>
+        <div class="x-tools">
+          <div class="x-seg" role="group" aria-label="Language">
+            <button type="button" id="lang-hi" lang="hi">हिंदी</button>
+            <button type="button" id="lang-en" lang="en">English</button>
+          </div>
+          <button type="button" class="btn" id="present-btn" data-i="present">Presentation mode</button>
+        </div>
+      </header>
+      <button type="button" class="btn x-btn-main x-exit" id="exit-btn" data-i="exit">Exit</button>
+      <p class="x-keys" data-i="keys">← → change state</p>
+
+      <main class="main">
+        <section class="hero">
+          <div class="hero__copy">
+            <p class="hero__eyebrow" data-i="eyebrow">132nd Constitution Amendment</p>
+            <h1 data-i="title">How many seats will your state get?</h1>
+            <p class="hero__sub">Delimitation Bill 2026 · PRS + ECI data</p>
+            <div class="x-counter" aria-live="off">
+              <b id="ctr-from">543</b><span>→</span><b class="x-to" id="ctr-to">824</b>
+              <span data-i="lsseats">Lok Sabha seats</span>
+            </div>
+            <p class="x-tagline">“Data aapke saamne hai, faisla aapka.”</p>
+            <div class="links"><a class="btn x-btn-main" href="#calc" data-i="cta">Choose your state</a></div>
+          </div>
+        </section>
+
+        <section class="section" id="facts" data-nav="Facts">
+          <div class="head">
+            <p class="head__eyebrow" data-i="factsEy">Verified facts</p>
+            <h2 data-i="factsH">What the bill actually does</h2>
+            <p class="head__sub">PRS Legislative Research</p>
+          </div>
+          <ol class="x-facts" id="facts-list"></ol>
+        </section>
+
+        <section class="section" id="calc" data-nav="Calculator">
+          <div class="head">
+            <p class="head__eyebrow" data-i="calcEy">Calculator</p>
+            <h2 data-i="calcH">Your state, before and after the bill</h2>
+            <p class="head__sub" data-i="calcSub">By population = 2027 projected share of 824 seats (PRS).</p>
+          </div>
+          <div class="x-pick">
+            <label for="state-sel" data-i="choose">Choose your state</label>
+            <input type="search" id="state-q" autocomplete="off" aria-label="Search" placeholder="Search" />
+            <select id="state-sel"></select>
+          </div>
+          <p class="x-statename x-fade" id="st-name"></p>
+          <div class="x-tiles">
+            <div class="x-tile"><span class="x-tile__label" data-i="now">Now</span><span class="x-tile__fig" id="t-now">0</span><span class="x-tile__note" data-i="ls">Lok Sabha</span></div>
+            <div class="x-tile x-tile--bill"><span class="x-tile__label" data-i="bill">After the Bill</span><span class="x-tile__fig" id="t-bill">0</span><span class="x-tile__note">×1.5</span></div>
+            <div class="x-tile x-tile--pop"><span class="x-tile__label" data-i="pop">By population (2027)</span><span class="x-tile__fig" id="t-pop">0</span><span class="x-tile__note" data-i="popNote">2027 projection</span></div>
+            <div class="x-tile x-tile--vs"><span class="x-tile__label" data-i="vs">Vidhan Sabha</span><span class="x-tile__fig" id="t-vs">0</span><span class="x-tile__note" id="t-vs-note"></span></div>
+          </div>
+          <p class="x-verdict" id="verdict" aria-live="polite"></p>
+          <div class="x-chart">
+            <p class="x-chart__title" data-i="chartT">Lok Sabha seats</p>
+            <div id="ls-bars"></div>
+            <span class="x-mark">Content Mind AI</span>
+          </div>
+        </section>
+
+        <section class="section" id="politics" data-nav="Politics">
+          <div class="head">
+            <p class="head__eyebrow" data-i="polEy">Political lens</p>
+            <h2 data-i="polH">Kis state ne kise vote diya</h2>
+            <p class="head__sub" data-i="polSub">Lok Sabha seats won by pre-poll alliance</p>
+          </div>
+          <div class="x-chart">
+            <p class="x-chart__title" id="pol-title"></p>
+            <div class="x-legend" id="pol-legend"></div>
+            <div id="pol-bars"></div>
+            <span class="x-mark">Content Mind AI</span>
+          </div>
+          <section class="stats" id="pol-stats"></section>
+          <aside class="callout x-insight" aria-label="National insight">
+            <p class="callout__head" data-i="insH">National insight</p>
+            <div class="x-tiles" id="ins-figs"></div>
+            <p class="callout__lead" id="ins-text"></p>
+            <p class="fineprint" data-i="insFine">Each state's Diff (Bill − By population) weighted by the share of its 2024 Lok Sabha seats each side won. Computed live from the data.</p>
+          </aside>
+          <div class="aside">
+            <h3 data-i="defH">Alliance definitions</h3>
+            <ul class="fineprint" id="defs"></ul>
+          </div>
+        </section>
+
+        <section class="section" id="risk" data-nav="Risk">
+          <div class="head">
+            <p class="head__eyebrow" data-i="riskEy">Gerrymandering risk</p>
+            <h2 data-i="riskH">Seats can't move between states. Lines inside a state can.</h2>
+            <p class="head__sub" data-i="riskSub">Packing and cracking happen when boundaries are drawn inside a state.</p>
+          </div>
+          <div class="pair">
+            <div class="x-chart">
+              <p class="x-chart__title" id="risk-title"></p>
+              <p class="x-risk__level" id="risk-level"></p>
+              <div class="x-meter" role="img" id="risk-meter"><span class="x-meter__pin" id="risk-pin"></span></div>
+              <div class="x-meter__scale"><span data-i="low">Low</span><span data-i="med">Medium</span><span data-i="high">High</span></div>
+              <p class="fineprint" id="risk-why"></p>
+              <span class="x-mark">Content Mind AI</span>
+            </div>
+            <aside class="callout" aria-label="Indication only">
+              <p class="callout__head" data-i="indH">Indicative only</p>
+              <p class="callout__lead" id="risk-note"></p>
+              <p class="fineprint" data-i="riskFormula">Score = 70% × close seats in 2024 ÷ current LS seats (highest = 100) + 30% × |urban % − 31.2| (highest = 100).</p>
+            </aside>
+          </div>
+          <div class="x-gm">
+            <div class="x-grid" id="gm-grid" role="img" aria-label="25 voters: 13 orange, 12 blue"></div>
+            <div class="x-panel">
+              <h3 data-i="gmH">Packing vs Cracking: same 25 votes, different maps</h3>
+              <p class="x-legend"><span><i style="background:var(--x-saffron)"></i><span data-i="orange">13 orange voters</span></span><span><i style="background:var(--x-blue)"></i><span data-i="blue">12 blue voters</span></span></p>
+              <div class="x-plans" id="gm-plans"></div>
+              <p class="x-score" id="gm-score"></p>
+              <p id="gm-text"></p>
+              <p class="fineprint" data-i="gmFine">Each map has 5 districts of 5 voters. With 13–12, no fair map can give one side 5–0: that needs 15 votes.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="people" data-nav="People">
+          <div class="head">
+            <p class="head__eyebrow" data-i="demEy">Demography · Census 2011</p>
+            <h2 id="dem-h"></h2>
+            <p class="head__sub" id="dem-sub"></p>
+          </div>
+          <section class="stats" id="dem-stats"></section>
+          <p class="x-verdict" id="dem-compare"></p>
+        </section>
+
+        <section class="section" id="rank" data-nav="Rankings">
+          <div class="head">
+            <p class="head__eyebrow" data-i="rankEy">Rankings · states only</p>
+            <h2 data-i="rankH">Who gains and who loses against population</h2>
+            <p class="head__sub" data-i="rankSub">Diff = Bill − By population. Tap a state to open it.</p>
+          </div>
+          <div class="pair">
+            <div class="x-panel"><h3 class="x-up" data-i="gainers">Top gainers</h3><ol class="x-rank" id="rank-up"></ol></div>
+            <div class="x-panel"><h3 class="x-down" data-i="losers">Top losers</h3><ol class="x-rank" id="rank-down"></ol></div>
+          </div>
+        </section>
+
+        <section class="section" id="table" data-nav="Table">
+          <div class="head">
+            <p class="head__eyebrow" data-i="tblEy">All 36 states and UTs</p>
+            <h2 data-i="tblH">The full table</h2>
+            <p class="head__sub" data-i="tblSub">Tap a column to sort, a row to open it.</p>
+          </div>
+          <div class="table-wrap x-table">
+            <table>
+              <thead><tr id="tbl-head"></tr></thead>
+              <tbody id="tbl-body"></tbody>
+              <tfoot id="tbl-foot"></tfoot>
+            </table>
+          </div>
+          <p class="fineprint" data-i="tblFine">N/O/X = NDA / Opposition / Others seats won. The population total is 821, not 824, because of rounding (PRS).</p>
+        </section>
+
+        <section class="section x-share" id="share" data-nav="Share">
+          <div class="head">
+            <p class="head__eyebrow" data-i="shareEy">Share</p>
+            <h2 data-i="shareH">Send your state's result</h2>
+          </div>
+          <textarea id="share-text" readonly aria-label="Share text"></textarea>
+          <div class="links">
+            <a class="btn x-wa" id="wa-link" target="_blank" rel="noopener" data-i="wa">Share on WhatsApp</a>
+            <button type="button" class="btn" id="copy-btn" data-i="copy">Copy result</button>
+            <button type="button" class="btn" id="png-btn" data-i="png">Download result card</button>
+          </div>
+          <p class="x-toast" id="toast" aria-live="polite"></p>
+        </section>
+
+        <section class="section" id="sources" data-nav="Sources">
+          <div class="head">
+            <p class="head__eyebrow" data-i="srcEy">Sources and caveats</p>
+            <h2 data-i="srcH">Where every number comes from</h2>
+          </div>
+          <ul class="x-sources" id="src-list"></ul>
+          <div class="aside">
+            <h3 data-i="cavH">Data caveats</h3>
+            <ul class="fineprint" id="cav-list"></ul>
+          </div>
+          <aside class="callout" aria-label="Disclaimer">
+            <p class="callout__head" data-i="discH">Disclaimer</p>
+            <p class="callout__lead" data-i="disc">Independent, non-partisan educational tool. Not affiliated with any party or government body. Projections are estimates.</p>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <p>© 2026 Content Mind AI. All rights reserved. Developed by Dr Dhirendra Bagri.</p>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+
+    <script type="application/json" id="dz">{"states": [{"name": "Andhra Pradesh", "now": 25, "bill": 38, "pop2027_unchanged": 20, "pop2027_share": "3.62%", "by_population_824": 30, "bill_minus_population": 8, "type": "State", "ls": {"2024": {"nda": 21, "opp": 0, "oth": 4}, "2019": {"nda": 0, "opp": 0, "oth": 25}, "2014": {"nda": 17, "opp": 0, "oth": 8}}, "nda_vote_share_2024": 53.37, "close_seats_2024": 4, "assembly": {"seats": 175, "last_election": 2024, "nda_seats": 164, "ruling": "TDP-led NDA (TDP+JSP+BJP)"}, "census2011": {"population": 49577103, "sc_pct": 17.08, "st_pct": 5.53, "urban_pct": 29.47, "growth_2001_11_pct": 9.22}}, {"name": "Arunachal Pradesh", "now": 2, "bill": 3, "pop2027_unchanged": 2, "pop2027_share": "0.36%", "by_population_824": 3, "bill_minus_population": 0, "type": "State", "ls": {"2024": {"nda": 2, "opp": 0, "oth": 0}, "2019": {"nda": 2, "opp": 0, "oth": 0}, "2014": {"nda": 1, "opp": 1, "oth": 0}}, "nda_vote_share_2024": 50.61, "close_seats_2024": 0, "assembly": {"seats": 60, "last_election": 2024, "nda_seats": 46, "ruling": "BJP (NDA)", "note": "BJP contested alone; NDA-member parties NPP (5) and NCP (3) contested separately. Count incl. them would be 54."}, "census2011": {"population": 1383727, "sc_pct": 0, "st_pct": 68.79, "urban_pct": 22.94, "growth_2001_11_pct": 26.0}}, {"name": "Assam", "now": 14, "bill": 21, "pop2027_unchanged": 14, "pop2027_share": "2.53%", "by_population_824": 21, "bill_minus_population": 0, "type": "State", "ls": {"2024": {"nda": 11, "opp": 3, "oth": 0}, "2019": {"nda": 9, "opp": 3, "oth": 2}, "2014": {"nda": 7, "opp": 3, "oth": 4}}, "nda_vote_share_2024": 46.91, "close_seats_2024": 2, "assembly": {"seats": 126, "last_election": 2026, "nda_seats": 102, "ruling": "BJP-led NDA (BJP, AGP, BPF)"}, "census2011": {"population": 31205576, "sc_pct": 7.15, "st_pct": 12.45, "urban_pct": 14.1, "growth_2001_11_pct": 17.1}}, {"name": "Bihar", "now": 40, "bill": 60, "pop2027_unchanged": 50, "pop2027_share": "9.04%", "by_population_824": 75, "bill_minus_population": -15, "type": "State", "ls": {"2024": {"nda": 30, "opp": 9, "oth": 1}, "2019": {"nda": 39, "opp": 1, "oth": 0}, "2014": {"nda": 31, "opp": 7, "oth": 2}}, "nda_vote_share_2024": 47.23, "close_seats_2024": 8, "assembly": {"seats": 243, "last_election": 2025, "nda_seats": 202, "ruling": "NDA (BJP CM Samrat Choudhary since Apr 2026; JD(U), LJP(RV), HAM(S), RLM)", "note": "202 won at the Nov 2025 election (BJP 89, JD(U) 85, LJP(RV) 19, HAM 5, RLM 4); current strength listed as 200."}, "census2011": {"population": 104099452, "sc_pct": 15.91, "st_pct": 1.28, "urban_pct": 11.29, "growth_2001_11_pct": 25.4}}, {"name": "Chhattisgarh", "now": 11, "bill": 17, "pop2027_unchanged": 12, "pop2027_share": "2.17%", "by_population_824": 18, "bill_minus_population": -1, "type": "State", "ls": {"2024": {"nda": 10, "opp": 1, "oth": 0}, "2019": {"nda": 9, "opp": 2, "oth": 0}, "2014": {"nda": 10, "opp": 1, "oth": 0}}, "nda_vote_share_2024": 52.65, "close_seats_2024": 5, "assembly": {"seats": 90, "last_election": 2023, "nda_seats": 54, "ruling": "BJP (NDA)"}, "census2011": {"population": 25545198, "sc_pct": 12.82, "st_pct": 30.62, "urban_pct": 23.24, "growth_2001_11_pct": 22.6}}, {"name": "Goa", "now": 2, "bill": 3, "pop2027_unchanged": 2, "pop2027_share": "0.36%", "by_population_824": 3, "bill_minus_population": 0, "type": "State", "ls": {"2024": {"nda": 1, "opp": 1, "oth": 0}, "2019": {"nda": 1, "opp": 1, "oth": 0}, "2014": {"nda": 2, "opp": 0, "oth": 0}}, "nda_vote_share_2024": 50.79, "close_seats_2024": 1, "assembly": {"seats": 40, "last_election": 2022, "nda_seats": 20, "ruling": "BJP-led NDA (BJP, MGP + independents)", "note": "MGP (2) contested against BJP in 2022 and joined the government afterwards."}, "census2011": {"population": 1458545, "sc_pct": 1.74, "st_pct": 10.23, "urban_pct": 62.17, "growth_2001_11_pct": 8.2}}, {"name": "Gujarat", "now": 26, "bill": 39, "pop2027_unchanged": 28, "pop2027_share": "5.06%", "by_population_824": 42, "bill_minus_population": -3, "type": "State", "ls": {"2024": {"nda": 25, "opp": 1, "oth": 0}, "2019": {"nda": 26, "opp": 0, "oth": 0}, "2014": {"nda": 26, "opp": 0, "oth": 0}}, "nda_vote_share_2024": 61.86, "close_seats_2024": 2, "assembly": {"seats": 182, "last_election": 2022, "nda_seats": 156, "ruling": "BJP (NDA)"}, "census2011": {"population": 60439692, "sc_pct": 6.74, "st_pct": 14.75, "urban_pct": 42.6, "growth_2001_11_pct": 19.3}}, {"name": "Haryana", "now": 10, "bill": 15, "pop2027_unchanged": 12, "pop2027_share": "2.17%", "by_population_824": 18, "bill_minus_population": -3, "type": "State", "ls": {"2024": {"nda": 5, "opp": 5, "oth": 0}, "2019": {"nda": 10, "opp": 0, "oth": 0}, "2014": {"nda": 7, "opp": 1, "oth": 2}}, "nda_vote_share_2024": 46.1, "close_seats_2024": 5, "assembly": {"seats": 90, "last_election": 2024, "nda_seats": 48, "ruling": "BJP (NDA)"}, "census2011": {"population": 25351462, "sc_pct": 20.17, "st_pct": 0, "urban_pct": 34.88, "growth_2001_11_pct": 19.9}}, {"name": "Himachal Pradesh", "now": 4, "bill": 6, "pop2027_unchanged": 3, "pop2027_share": "0.54%", "by_population_824": 4, "bill_minus_population": 2, "type": "State", "ls": {"2024": {"nda": 4, "opp": 0, "oth": 0}, "2019": {"nda": 4, "opp": 0, "oth": 0}, "2014": {"nda": 4, "opp": 0, "oth": 0}}, "nda_vote_share_2024": 56.44, "close_seats_2024": 0, "assembly": {"seats": 68, "last_election": 2022, "nda_seats": 25, "ruling": "INC (INDIA)"}, "census2011": {"population": 6864602, "sc_pct": 25.19, "st_pct": 5.71, "urban_pct": 10.03, "growth_2001_11_pct": 12.9}}, {"name": "Jharkhand", "now": 14, "bill": 21, "pop2027_unchanged": 16, "pop2027_share": "2.89%", "by_population_824": 24, "bill_minus_population": -3, "type": "State", "ls": {"2024": {"nda": 9, "opp": 5, "oth": 0}, "2019": {"nda": 12, "opp": 2, "oth": 0}, "2014": {"nda": 12, "opp": 2, "oth": 0}}, "nda_vote_share_2024": 47.22, "close_seats_2024": 1, "assembly": {"seats": 81, "last_election": 2024, "nda_seats": 24, "ruling": "JMM-led INDIA/Mahagathbandhan (JMM, INC, RJD, CPI(ML)L)"}, "census2011": {"population": 32988134, "sc_pct": 12.08, "st_pct": 26.21, "urban_pct": 24.05, "growth_2001_11_pct": 22.4}}, {"name": "Karnataka", "now": 28, "bill": 42, "pop2027_unchanged": 26, "pop2027_share": "4.70%", "by_population_824": 39, "bill_minus_population": 3, "type": "State", "ls": {"2024": {"nda": 19, "opp": 9, "oth": 0}, "2019": {"nda": 25, "opp": 2, "oth": 1}, "2014": {"nda": 17, "opp": 9, "oth": 2}}, "nda_vote_share_2024": 51.66, "close_seats_2024": 7, "assembly": {"seats": 224, "last_election": 2023, "nda_seats": 66, "ruling": "INC (INDIA)", "note": "JD(S) (19 seats) contested separately in 2023 and joined the NDA in Sept 2023; BJP+JD(S) = 85."}, "census2011": {"population": 61095297, "sc_pct": 17.15, "st_pct": 6.95, "urban_pct": 38.67, "growth_2001_11_pct": 15.6}}, {"name": "Kerala", "now": 20, "bill": 30, "pop2027_unchanged": 14, "pop2027_share": "2.53%", "by_population_824": 21, "bill_minus_population": 9, "type": "State", "ls": {"2024": {"nda": 1, "opp": 19, "oth": 0}, "2019": {"nda": 0, "opp": 19, "oth": 1}, "2014": {"nda": 0, "opp": 12, "oth": 8}}, "nda_vote_share_2024": 19.24, "close_seats_2024": 4, "assembly": {"seats": 140, "last_election": 2026, "nda_seats": 3, "ruling": "INC-led UDF (INDIA)"}, "census2011": {"population": 33406061, "sc_pct": 9.1, "st_pct": 1.45, "urban_pct": 47.7, "growth_2001_11_pct": 4.9}}, {"name": "Madhya Pradesh", "now": 29, "bill": 44, "pop2027_unchanged": 34, "pop2027_share": "6.15%", "by_population_824": 51, "bill_minus_population": -7, "type": "State", "ls": {"2024": {"nda": 29, "opp": 0, "oth": 0}, "2019": {"nda": 28, "opp": 1, "oth": 0}, "2014": {"nda": 27, "opp": 2, "oth": 0}}, "nda_vote_share_2024": 60.13, "close_seats_2024": 1, "assembly": {"seats": 230, "last_election": 2023, "nda_seats": 163, "ruling": "BJP (NDA)"}, "census2011": {"population": 72626809, "sc_pct": 15.62, "st_pct": 21.09, "urban_pct": 27.63, "growth_2001_11_pct": 20.3}}, {"name": "Maharashtra", "now": 48, "bill": 72, "pop2027_unchanged": 49, "pop2027_share": "8.86%", "by_population_824": 73, "bill_minus_population": -1, "type": "State", "ls": {"2024": {"nda": 17, "opp": 30, "oth": 1}, "2019": {"nda": 41, "opp": 5, "oth": 2}, "2014": {"nda": 42, "opp": 6, "oth": 0}}, "nda_vote_share_2024": 43.55, "close_seats_2024": 13, "assembly": {"seats": 288, "last_election": 2024, "nda_seats": 235, "ruling": "BJP-led Mahayuti/NDA (BJP, SHS, NCP + small allies)", "note": "Mahayuti total incl. JSS 2, RSPS 1, RYSP 1, RSVA 1."}, "census2011": {"population": 112374333, "sc_pct": 11.81, "st_pct": 9.35, "urban_pct": 45.22, "growth_2001_11_pct": 16.0}}, {"name": "Manipur", "now": 2, "bill": 3, "pop2027_unchanged": 2, "pop2027_share": "0.36%", "by_population_824": 3, "bill_minus_population": 0, "type": "State", "ls": {"2024": {"nda": 0, "opp": 2, "oth": 0}, "2019": {"nda": 1, "opp": 0, "oth": 1}, "2014": {"nda": 0, "opp": 2, "oth": 0}}, "nda_vote_share_2024": 35.45, "close_seats_2024": 0, "assembly": {"seats": 60, "last_election": 2022, "nda_seats": 32, "ruling": "BJP-led NDA (CM Y. Khemchand Singh since 4 Feb 2026, after President's Rule 13 Feb 2025-4 Feb 2026)", "note": "BJP contested alone in 2022; NDA-member parties NPP 7, JD(U) 6, NPF 5 contested separately (total 50 if counted)."}, "census2011": {"population": 2855794, "sc_pct": 3.41, "st_pct": 40.88, "urban_pct": 30.21, "growth_2001_11_pct": 24.5}}, {"name": "Meghalaya", "now": 2, "bill": 3, "pop2027_unchanged": 2, "pop2027_share": "0.36%", "by_population_824": 3, "bill_minus_population": 0, "type": "State", "ls": {"2024": {"nda": 0, "opp": 1, "oth": 1}, "2019": {"nda": 1, "opp": 1, "oth": 0}, "2014": {"nda": 1, "opp": 1, "oth": 0}}, "nda_vote_share_2024": 24.22, "close_seats_2024": 0, "assembly": {"seats": 60, "last_election": 2023, "nda_seats": 2, "ruling": "NPP-led Meghalaya Democratic Alliance (NPP is an NDA member; BJP part of govt)", "note": "No pre-poll NDA alliance; BJP won 2 contesting alone, NPP 26 contested separately (NPP+BJP = 28)."}, "census2011": {"population": 2966889, "sc_pct": 0.58, "st_pct": 86.15, "urban_pct": 20.07, "growth_2001_11_pct": 27.9}}, {"name": "Mizoram", "now": 1, "bill": 2, "pop2027_unchanged": 1, "pop2027_share": "0.18%", "by_population_824": 1, "bill_minus_population": 1, "type": "State", "ls": {"2024": {"nda": 0, "opp": 0, "oth": 1}, "2019": {"nda": 1, "opp": 0, "oth": 0}, "2014": {"nda": 0, "opp": 1, "oth": 0}}, "nda_vote_share_2024": 6.82, "close_seats_2024": 0, "assembly": {"seats": 40, "last_election": 2023, "nda_seats": 2, "ruling": "ZPM (not in NDA or INDIA)", "note": "BJP won 2; MNF (10), nominally an NDA/NEDA member, contested separately."}, "census2011": {"population": 1097206, "sc_pct": 0.11, "st_pct": 94.43, "urban_pct": 52.11, "growth_2001_11_pct": 23.5}}, {"name": "Nagaland", "now": 1, "bill": 2, "pop2027_unchanged": 1, "pop2027_share": "0.18%", "by_population_824": 1, "bill_minus_population": 1, "type": "State", "ls": {"2024": {"nda": 0, "opp": 1, "oth": 0}, "2019": {"nda": 1, "opp": 0, "oth": 0}, "2014": {"nda": 1, "opp": 0, "oth": 0}}, "nda_vote_share_2024": 46.13, "close_seats_2024": 0, "assembly": {"seats": 60, "last_election": 2023, "nda_seats": 37, "ruling": "NPF-led government with BJP (NDPP merged into NPF after the election per Wikipedia)", "note": "Pre-poll NDPP 25 + BJP 12."}, "census2011": {"population": 1978502, "sc_pct": 0, "st_pct": 86.48, "urban_pct": 28.86, "growth_2001_11_pct": -0.6}}, {"name": "Odisha", "now": 21, "bill": 32, "pop2027_unchanged": 18, "pop2027_share": "3.25%", "by_population_824": 27, "bill_minus_population": 5, "type": "State", "ls": {"2024": {"nda": 20, "opp": 1, "oth": 0}, "2019": {"nda": 8, "opp": 1, "oth": 12}, "2014": {"nda": 1, "opp": 0, "oth": 20}}, "nda_vote_share_2024": 45.34, "close_seats_2024": 4, "assembly": {"seats": 147, "last_election": 2024, "nda_seats": 78, "ruling": "BJP (NDA)"}, "census2011": {"population": 41974219, "sc_pct": 17.13, "st_pct": 22.85, "urban_pct": 16.69, "growth_2001_11_pct": 14.0}}, {"name": "Punjab", "now": 13, "bill": 20, "pop2027_unchanged": 12, "pop2027_share": "2.17%", "by_population_824": 18, "bill_minus_population": 2, "type": "State", "ls": {"2024": {"nda": 0, "opp": 10, "oth": 3}, "2019": {"nda": 4, "opp": 8, "oth": 1}, "2014": {"nda": 6, "opp": 3, "oth": 4}}, "nda_vote_share_2024": 18.56, "close_seats_2024": 8, "assembly": {"seats": 117, "last_election": 2022, "nda_seats": 2, "ruling": "AAP (INDIA member nationally)", "note": "NDA = BJP 2 (allies PLC, SAD(S) won 0). SAD (3) had left NDA in 2020."}, "census2011": {"population": 27743338, "sc_pct": 31.94, "st_pct": 0, "urban_pct": 37.48, "growth_2001_11_pct": 13.89}}, {"name": "Rajasthan", "now": 25, "bill": 38, "pop2027_unchanged": 32, "pop2027_share": "5.79%", "by_population_824": 48, "bill_minus_population": -10, "type": "State", "ls": {"2024": {"nda": 14, "opp": 11, "oth": 0}, "2019": {"nda": 25, "opp": 0, "oth": 0}, "2014": {"nda": 25, "opp": 0, "oth": 0}}, "nda_vote_share_2024": 49.24, "close_seats_2024": 6, "assembly": {"seats": 200, "last_election": 2023, "nda_seats": 115, "ruling": "BJP (NDA)"}, "census2011": {"population": 68548437, "sc_pct": 17.83, "st_pct": 13.48, "urban_pct": 24.87, "growth_2001_11_pct": 21.3}}, {"name": "Sikkim", "now": 1, "bill": 2, "pop2027_unchanged": 1, "pop2027_share": "0.18%", "by_population_824": 1, "bill_minus_population": 1, "type": "State", "ls": {"2024": {"nda": 1, "opp": 0, "oth": 0}, "2019": {"nda": 0, "opp": 0, "oth": 1}, "2014": {"nda": 0, "opp": 0, "oth": 1}}, "nda_vote_share_2024": 47.66, "close_seats_2024": 0, "assembly": {"seats": 32, "last_election": 2024, "nda_seats": 31, "ruling": "SKM (NDA member)", "note": "SKM is an NDA constituent (labelled NDA on Wikipedia) but contested 2024 against BJP (BJP won 0)."}, "census2011": {"population": 610577, "sc_pct": 4.63, "st_pct": 33.8, "urban_pct": 25.15, "growth_2001_11_pct": 12.9}}, {"name": "Tamil Nadu", "now": 39, "bill": 59, "pop2027_unchanged": 29, "pop2027_share": "5.24%", "by_population_824": 43, "bill_minus_population": 16, "type": "State", "ls": {"2024": {"nda": 0, "opp": 39, "oth": 0}, "2019": {"nda": 1, "opp": 38, "oth": 0}, "2014": {"nda": 2, "opp": 0, "oth": 37}}, "nda_vote_share_2024": 18.27, "close_seats_2024": 4, "assembly": {"seats": 234, "last_election": 2026, "nda_seats": 53, "ruling": "TVK-led government (TVK with INC, VCK, IUML; Left support)", "note": "AIADMK-led NDA: AIADMK 47, PMK 4, BJP 1, AMMK 1."}, "census2011": {"population": 72147030, "sc_pct": 20.01, "st_pct": 1.1, "urban_pct": 48.4, "growth_2001_11_pct": 15.6}}, {"name": "Telangana", "now": 17, "bill": 26, "pop2027_unchanged": 15, "pop2027_share": "2.71%", "by_population_824": 22, "bill_minus_population": 4, "type": "State", "ls": {"2024": {"nda": 8, "opp": 8, "oth": 1}, "2019": {"nda": 4, "opp": 3, "oth": 10}, "2014": {"nda": 2, "opp": 2, "oth": 13}}, "nda_vote_share_2024": 35.19, "close_seats_2024": 4, "assembly": {"seats": 119, "last_election": 2023, "nda_seats": 8, "ruling": "INC (INDIA)", "note": "BJP 8; ally JSP won 0."}, "census2011": {"population": 35003674, "sc_pct": 15.45, "st_pct": 9.08, "urban_pct": 38.88, "growth_2001_11_pct": 13.58}}, {"name": "Tripura", "now": 2, "bill": 3, "pop2027_unchanged": 2, "pop2027_share": "0.36%", "by_population_824": 3, "bill_minus_population": 0, "type": "State", "ls": {"2024": {"nda": 2, "opp": 0, "oth": 0}, "2019": {"nda": 2, "opp": 0, "oth": 0}, "2014": {"nda": 0, "opp": 0, "oth": 2}}, "nda_vote_share_2024": 70.79, "close_seats_2024": 0, "assembly": {"seats": 60, "last_election": 2023, "nda_seats": 33, "ruling": "BJP-led NDA (BJP, IPFT; Tipra Motha joined govt)", "note": "BJP 32 + IPFT 1."}, "census2011": {"population": 3673917, "sc_pct": 17.83, "st_pct": 31.76, "urban_pct": 26.17, "growth_2001_11_pct": 14.8}}, {"name": "Uttar Pradesh", "now": 80, "bill": 120, "pop2027_unchanged": 92, "pop2027_share": "16.64%", "by_population_824": 137, "bill_minus_population": -17, "type": "State", "ls": {"2024": {"nda": 36, "opp": 43, "oth": 1}, "2019": {"nda": 64, "opp": 1, "oth": 15}, "2014": {"nda": 73, "opp": 2, "oth": 5}}, "nda_vote_share_2024": 43.69, "close_seats_2024": 36, "assembly": {"seats": 403, "last_election": 2022, "nda_seats": 273, "ruling": "BJP-led NDA (BJP, AD(S), NISHAD; RLD & SBSP joined later)", "note": "At the 2022 election NDA = BJP 255, AD(S) 12, NISHAD 6; RLD (8) and SBSP (6) were then in the SP alliance and joined NDA later."}, "census2011": {"population": 199812341, "sc_pct": 20.7, "st_pct": 0.57, "urban_pct": 22.27, "growth_2001_11_pct": 20.2}}, {"name": "Uttarakhand", "now": 5, "bill": 8, "pop2027_unchanged": 5, "pop2027_share": "0.90%", "by_population_824": 7, "bill_minus_population": 1, "type": "State", "ls": {"2024": {"nda": 5, "opp": 0, "oth": 0}, "2019": {"nda": 5, "opp": 0, "oth": 0}, "2014": {"nda": 5, "opp": 0, "oth": 0}}, "nda_vote_share_2024": 56.81, "close_seats_2024": 0, "assembly": {"seats": 70, "last_election": 2022, "nda_seats": 47, "ruling": "BJP (NDA)"}, "census2011": {"population": 10086292, "sc_pct": 18.76, "st_pct": 2.89, "urban_pct": 30.23, "growth_2001_11_pct": 18.8}}, {"name": "West Bengal", "now": 42, "bill": 63, "pop2027_unchanged": 38, "pop2027_share": "6.87%", "by_population_824": 57, "bill_minus_population": 6, "type": "State", "ls": {"2024": {"nda": 12, "opp": 30, "oth": 0}, "2019": {"nda": 18, "opp": 2, "oth": 22}, "2014": {"nda": 2, "opp": 4, "oth": 36}}, "nda_vote_share_2024": 39.1, "close_seats_2024": 12, "assembly": {"seats": 294, "last_election": 2026, "nda_seats": 208, "ruling": "BJP (NDA); CM Suvendu Adhikari"}, "census2011": {"population": 91276115, "sc_pct": 23.51, "st_pct": 5.8, "urban_pct": 31.87, "growth_2001_11_pct": 13.8}}, {"name": "Andaman & Nicobar Islands", "now": 1, "bill": 2, "pop2027_unchanged": 1, "pop2027_share": "0.18%", "by_population_824": 1, "bill_minus_population": 1, "type": "UT", "ls": {"2024": {"nda": 1, "opp": 0, "oth": 0}, "2019": {"nda": 0, "opp": 1, "oth": 0}, "2014": {"nda": 1, "opp": 0, "oth": 0}}, "nda_vote_share_2024": 52.17, "close_seats_2024": 0, "assembly": {"seats": null, "last_election": null, "nda_seats": null, "ruling": "No legislature (administered by the Centre)"}, "census2011": {"population": 380581, "sc_pct": 0, "st_pct": 7.5, "urban_pct": 37.7, "growth_2001_11_pct": 6.9}}, {"name": "Chandigarh", "now": 1, "bill": 2, "pop2027_unchanged": 1, "pop2027_share": "0.18%", "by_population_824": 1, "bill_minus_population": 1, "type": "UT", "ls": {"2024": {"nda": 0, "opp": 1, "oth": 0}, "2019": {"nda": 1, "opp": 0, "oth": 0}, "2014": {"nda": 1, "opp": 0, "oth": 0}}, "nda_vote_share_2024": 47.66, "close_seats_2024": 1, "assembly": {"seats": null, "last_election": null, "nda_seats": null, "ruling": "No legislature (administered by the Centre)"}, "census2011": {"population": 1055450, "sc_pct": 18.86, "st_pct": 0, "urban_pct": 97.25, "growth_2001_11_pct": 17.2}}, {"name": "Dadra & Nagar Haveli and Daman & Diu", "now": 2, "bill": 3, "pop2027_unchanged": 2, "pop2027_share": "0.36%", "by_population_824": 3, "bill_minus_population": 0, "type": "UT", "ls": {"2024": {"nda": 1, "opp": 0, "oth": 1}, "2019": {"nda": 1, "opp": 0, "oth": 1}, "2014": {"nda": 2, "opp": 0, "oth": 0}}, "nda_vote_share_2024": 52.79, "close_seats_2024": 0, "assembly": {"seats": null, "last_election": null, "nda_seats": null, "ruling": "No legislature (administered by the Centre)"}, "census2011": {"population": 586956, "sc_pct": 2.1, "st_pct": 33.04, "urban_pct": 58.43, "growth_2001_11_pct": 55.1}}, {"name": "Jammu & Kashmir", "now": 5, "bill": 8, "pop2027_unchanged": 5, "pop2027_share": "0.90%", "by_population_824": 7, "bill_minus_population": 1, "type": "UT", "ls": {"2024": {"nda": 2, "opp": 2, "oth": 1}, "2019": {"nda": 3, "opp": 3, "oth": 0}, "2014": {"nda": 3, "opp": 0, "oth": 3}}, "nda_vote_share_2024": 24.36, "close_seats_2024": 0, "assembly": {"seats": 90, "last_election": 2024, "nda_seats": 29, "ruling": "JKNC-led government (with INC support; INDIA)", "note": "90 elected seats; total strength 95 incl. 5 nominated members."}, "census2011": {"population": 12267013, "sc_pct": 7.54, "st_pct": 10.39, "urban_pct": 27.48, "growth_2001_11_pct": 23.82}}, {"name": "Ladakh", "now": 1, "bill": 2, "pop2027_unchanged": 1, "pop2027_share": "0.18%", "by_population_824": 1, "bill_minus_population": 1, "type": "UT", "ls": {"2024": {"nda": 0, "opp": 0, "oth": 1}, "2019": {"nda": null, "opp": null, "oth": null}, "2014": {"nda": null, "opp": null, "oth": null}}, "nda_vote_share_2024": 23.49, "close_seats_2024": 0, "assembly": {"seats": null, "last_election": null, "nda_seats": null, "ruling": "No legislature (administered by the Centre)"}, "census2011": {"population": 274289, "sc_pct": 0.18, "st_pct": 79.55, "urban_pct": 22.61, "growth_2001_11_pct": 15.96}}, {"name": "Lakshadweep", "now": 1, "bill": 2, "pop2027_unchanged": 1, "pop2027_share": "0.18%", "by_population_824": 1, "bill_minus_population": 1, "type": "UT", "ls": {"2024": {"nda": 0, "opp": 1, "oth": 0}, "2019": {"nda": 0, "opp": 1, "oth": 0}, "2014": {"nda": 0, "opp": 1, "oth": 0}}, "nda_vote_share_2024": 0.41, "close_seats_2024": 0, "assembly": {"seats": null, "last_election": null, "nda_seats": null, "ruling": "No legislature (administered by the Centre)"}, "census2011": {"population": 64473, "sc_pct": 0, "st_pct": 94.8, "urban_pct": 78.07, "growth_2001_11_pct": 6.3}}, {"name": "NCT of Delhi", "now": 7, "bill": 11, "pop2027_unchanged": 9, "pop2027_share": "1.63%", "by_population_824": 13, "bill_minus_population": -2, "type": "UT", "ls": {"2024": {"nda": 7, "opp": 0, "oth": 0}, "2019": {"nda": 7, "opp": 0, "oth": 0}, "2014": {"nda": 7, "opp": 0, "oth": 0}}, "nda_vote_share_2024": 54.35, "close_seats_2024": 0, "assembly": {"seats": 70, "last_election": 2025, "nda_seats": 48, "ruling": "BJP (NDA)", "note": "BJP 48; NDA allies JD(U), LJP(RV) won 0."}, "census2011": {"population": 16787941, "sc_pct": 16.75, "st_pct": 0, "urban_pct": 97.5, "growth_2001_11_pct": 21.2}}, {"name": "Puducherry", "now": 1, "bill": 2, "pop2027_unchanged": 1, "pop2027_share": "0.18%", "by_population_824": 1, "bill_minus_population": 1, "type": "UT", "ls": {"2024": {"nda": 0, "opp": 1, "oth": 0}, "2019": {"nda": 0, "opp": 1, "oth": 0}, "2014": {"nda": 1, "opp": 0, "oth": 0}}, "nda_vote_share_2024": 35.83, "close_seats_2024": 0, "assembly": {"seats": 30, "last_election": 2026, "nda_seats": 18, "ruling": "AINRC-led NDA (AINRC, BJP, LJK, AIADMK)", "note": "30 elected seats + 3 nominated. NDA (AINRC+) = AINRC 12, BJP 4, LJK 1, AIADMK 1."}, "census2011": {"population": 1247953, "sc_pct": 15.73, "st_pct": 0, "urban_pct": 68.33, "growth_2001_11_pct": 28.1}}], "notes": ["Lok Sabha alliance tallies are computed constituency-by-constituency from Wikipedia's 543-row results tables (Results of the 2014/2019/2024 Indian general election), mapping each winner's party to an alliance. National totals: 2014 NDA 336 / UPA 60 / others 147; 2019 NDA 353 / UPA 96 / others 94; 2024 NDA 293 / INDIA 234 / others 16 (each = 543).", "Alliance definitions. 2014 NDA = BJP, SHS, TDP, LJP, SAD, RLSP, Apna Dal, SWP, NPP, NPF, PMK, AINRC; UPA = INC, NCP, RJD, IUML, JMM, KC(M), RSP. 2019 NDA = BJP, SHS, JD(U), LJP, SAD, AD(S), AJSU, AIADMK, MNF, NDPP, NPP, RLP (= 353, matches the official count; NPF counted as Others). 2024 NDA = the 15 parties in the official 293; INDIA = national INDIA bloc membership, including AITC (WB), AAP (Punjab) and the Kerala LDF parties, which fought INC in those states, plus RLP and BAP (= 234).", "2019 'UPA' (opp) = 96 here: INC 52, DMK 24, NCP 5, IUML 3, JKNC 3, JMM 1, JD(S) 1, KC(M) 1, RSP 1, VCK 1, plus CPI 2 and CPI(M) 2 in Tamil Nadu, who ran in the DMK-led front with INC. Kerala CPI(M) (1) is Others. Commonly cited UPA figures are ~91-92 because they leave out the TN Left. To get that version, subtract 4 from Tamil Nadu's 2019 opp and add 4 to its oth.", "Independents always count as Others, even when an alliance backed them (e.g., 2019 Mandya, Sumalatha, BJP-backed; 2019 Amravati, Navneet Rana, Congress-NCP-backed; 2024 Sangli, Vishal Patil, who joined INC after the election).", "Jammu & Kashmir 2014 and 2019 = all 6 seats of the old state, Ladakh included. Ladakh 2014/2019 are null. 2024 is split (J&K 5, Ladakh 1).", "Telangana 2014: the election came before the state formed on 2 June 2014. Telangana's 17 seats (AP constituencies 1-17, Adilabad to Khammam) are split out of undivided Andhra Pradesh, which leaves AP with 25.", "Dadra & Nagar Haveli and Daman & Diu 2014/2019 = sum of the two separate seats (the UTs merged in 2020).", "close_seats_2024 = constituencies where the gap between the winner's and runner-up's vote share was under 5 percentage points (Winner % minus Runner-up % from the Wikipedia 2024 table). Surat (Gujarat) was elected unopposed and is left out. All 543 seats were covered: 128 close seats nationally.", "nda_vote_share_2024 = NDA alliance total vote % from each state's 'YYYY Indian general election in <State>' Wikipedia results table. Where the page lists only one NDA party, that party's % is the NDA %. Notes: Lakshadweep 0.41 = NCP only (BJP didn't run). Mizoram 6.82 = BJP only (MNF not counted). Sikkim 47.66 = SKM 42.71 + BJP 4.95, who ran against each other. Tamil Nadu 18.27 = BJP + PMK + TMC(M) + AMMK + the NDA-backed independent. Manipur 35.45 = NPF + BJP. State pages differ a little from the summary page (Results of the 2024 Indian general election) for some BJP-only states: MP 60.13 vs 59.27, Arunachal 50.61 vs 48.87, WB 39.10 vs 38.73. These were not checked against ECI Form-21/statistical reports.", "assembly.nda_seats = seats won at the latest assembly election by the pre-poll NDA alliance as the Wikipedia election page labels it, not current strength after defections or by-elections. Where NDA-member parties ran separately (Arunachal, Manipur, Meghalaya, Mizoram, Karnataka, Sikkim), assembly.note gives those seats. assembly.ruling is the current government as of Dec 2026, from Wikipedia's 'State legislative assemblies of India' table, assembly infoboxes and news (Manipur, Bihar).", "Assembly elections after early 2025 (Delhi Feb 2025; Bihar Nov 2025; Assam, Kerala, Tamil Nadu, West Bengal, Puducherry Apr 2026) come from Wikipedia election pages read on 2 Dec 2026. Results that recent can still be revised on Wikipedia.", "assembly.seats = elected seats. J&K has 90 elected + 5 nominated (95). Puducherry has 30 elected + 3 nominated. Andaman & Nicobar, Chandigarh, DNH&DD, Ladakh and Lakshadweep have no legislature (null).", "Census 2011: population, urban % and decadal growth come from Wikipedia 'List of states and union territories of India by population' (Census 2011 columns). SC % and ST % come from Wikipedia 'Scheduled Castes and Scheduled Tribes' (Census 2011 PCA). Exceptions are below.", "Census exceptions. AP and Telangana use post-bifurcation boundaries after the 327 Khammam villages moved to AP (AP 49,577,103; TG 35,003,674). TG SC 15.45 / ST 9.08 are from the Telangana Statistical Year Book; AP SC 17.08 / ST 5.53 are from a secondary compilation of the PCA (globemetrics.org), checked against the undivided totals. AP decadal growth (9.22%) is DERIVED as undivided AP 2001 (76,210,007) minus TG 2001 implied by TG's 13.58% growth. The Wikipedia table's 11.0% for AP is the undivided figure.", "Census exceptions, J&K and Ladakh: DERIVED from district figures (Leh 133,487; Kargil 140,802; district ST/SC/urban counts and 2001-11 growth from the Census District Handbooks and district sites) and subtracted from the undivided state (12,541,302; SC 924,991; ST 1,493,299; urban 3,433,242; 2001-11 increase 2,397,602). The Wikipedia population table's Ladakh urban/rural figures are swapped (it shows 84% urban), so they were not used.", "Census exceptions, Manipur: population 2,855,794 is the PCA figure, which includes estimated counts for 3 Senapati subdivisions; the Wikipedia table uses 2,570,390. Urban % and growth come from that table (2,570,390 base).", "Census exceptions, DNH&DD: population (586,956) and SC/ST % are summed from the separate 2011 UTs. Urban % (58.43) and growth (55.1) are from the Wikipedia table, which shows a slightly different population (585,764).", "Nothing was invented. Null is used only where a value doesn't exist (Ladakh LS 2014/2019, UTs without a legislature)."], "sources": ["https://en.wikipedia.org/wiki/Results_of_the_2014_Indian_general_election", "https://en.wikipedia.org/wiki/Results_of_the_2019_Indian_general_election", "https://en.wikipedia.org/wiki/Results_of_the_2024_Indian_general_election", "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_<State> (36 state/UT pages, vote share)", "https://en.wikipedia.org/wiki/State_legislative_assemblies_of_India", "https://en.wikipedia.org/wiki/<State>_Legislative_Assembly (infoboxes: last election, current composition)", "https://en.wikipedia.org/wiki/<YEAR>_<State>_Legislative_Assembly_election (31 pages, NDA seats)", "https://en.wikipedia.org/wiki/List_of_states_and_union_territories_of_India_by_population", "https://en.wikipedia.org/wiki/Scheduled_Castes_and_Scheduled_Tribes", "https://www.des.telangana.gov.in/publications/Statistical_Year_Book_2017.pdf (Telangana SC 15.45%, ST 9.08%)", "https://globemetrics.org/rankings/sc-st-population-by-state/ (AP post-bifurcation SC 17.08%, ST 5.53%)", "https://censusindia.gov.in/nada/index.php/catalog/498/download/1640/DH_2011_0103_PART_A_DCHB_LEH.pdf (Leh: pop, SC 488, ST 95,857, growth 13.8%)", "https://censusindia.gov.in/nada/index.php/catalog/504/download/1664/DH_2011_0104_PART_A_DCHB_KARGIL.pdf (Kargil pop/urban; J&K state urban 3,433,242)", "https://dseokargil.ladakh.gov.in/ (Kargil SC 18, ST 122,336); https://kargil.nic.in/demography/ (growth 18.02%)", "https://www.populationindia.com/data/census-atlas-2011.csv (Leh urban 34.21%, Kargil 11.6%, from ORGI PCA)", "https://timesofindia.indiatimes.com/india/manipur-gets-another-bjp-cm-y-khemchand-singh-sworn-in-after-one-year-of-presidents-rule/articleshow/127906090.cms (Manipur govt restored 4 Feb 2026)", "https://ddnews.gov.in/en/bjps-samrat-choudhary-sworn-in-as-bihar-chief-minister (Bihar CM, Apr 2026)"]}</script>
+    <script>
+/* Page behaviors for Hark's component library: the nav, the theme toggle, tables and images. style-gates: data */
+(function () {
+  "use strict";
+  var doc = document, root = doc.documentElement;
+  root.classList.add("js");
+  var LOGO = '<svg width="SIZE" height="SIZE" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path fill="currentColor" d="M25.096 30c-.072 0-.12-.048-.168-.12-4.776-6.384-12.216-10.8-20.736-11.688C4.048 18.168 4 18.096 4 18s.048-.168.192-.192c8.52-.888 15.96-5.304 20.736-11.688.048-.072.096-.12.168-.12s.096.024.168.072A15.02 15.02 0 0 1 31.12 18a15.02 15.02 0 0 1-5.856 11.928c-.072.048-.096.072-.168.072"/></svg>';
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function each(a, f) { return (a || []).map(f).join(""); }
+  function navLink(s) { return '<a href="#' + esc(s.id) + '" data-for="' + esc(s.id) + '">' + esc(s.getAttribute("data-nav")) + "</a>"; }
+  // A section the page hides (an owner-only one, until the app says who is reading) drops out of
+  // the nav, and comes back when the page shows it. The link's own display is set, since .seg a sets one.
+  function syncNav() {
+    [].slice.call(doc.querySelectorAll("a[data-for]")).forEach(function (a) {
+      var s = doc.getElementById(a.getAttribute("data-for"));
+      a.style.display = s && s.closest("[hidden]") ? "none" : "";
+    });
+  }
+  function autoNav() {
+    var sections = [].slice.call(doc.querySelectorAll("section[data-nav]"));
+    var header = doc.querySelector("header.nav[data-auto]");
+    if (header) {
+      header.innerHTML = '<nav class="seg" aria-label="Sections">' + each(sections, navLink) + "</nav>" +
+        '<button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark theme"></button>';
+    }
+    [].slice.call(doc.querySelectorAll(".foot nav[data-auto]")).forEach(function (n) {
+      n.innerHTML = '<a href="#top">Top</a>' + each(sections, navLink);
+    });
+    syncNav();
+    if (sections.length && window.MutationObserver) {
+      new MutationObserver(syncNav).observe(doc.body, { attributes: true, attributeFilter: ["hidden"], subtree: true });
+    }
+    [].slice.call(doc.querySelectorAll(".table-wrap table")).forEach(function (t) {
+      var names = [].map.call(t.querySelectorAll("thead th"), function (th) { return th.textContent.trim(); });
+      [].slice.call(t.querySelectorAll("tbody tr")).forEach(function (tr) {
+        [].slice.call(tr.children).forEach(function (c, i) {
+          if (c.tagName !== "TD") return;
+          if (!c.textContent.trim() && !c.querySelector("img, svg")) c.classList.add("is-empty");
+          else if (names[i] && !c.hasAttribute("data-label")) c.setAttribute("data-label", names[i]);
+        });
+      });
+    });
+    [].slice.call(doc.querySelectorAll(".compare table")).forEach(function (t) {
+      t.parentNode.style.setProperty("--compare-cols", t.querySelectorAll("thead th").length);
+      [].slice.call(t.querySelectorAll(".compare__media .chip")).forEach(function (chip) {
+        chip.closest("th").appendChild(chip);
+      });
+      [].slice.call(t.querySelectorAll("tbody tr")).forEach(function (tr) {
+        var head = tr.querySelector("th"), label = head ? head.textContent.trim() : "";
+        [].slice.call(tr.querySelectorAll("td")).forEach(function (td) {
+          if (label && !td.hasAttribute("data-label")) td.setAttribute("data-label", label);
+        });
+      });
+    });
+    [].slice.call(doc.querySelectorAll(".step__figure img, .band img")).forEach(function (im) {
+      var mark = function () { if (im.naturalHeight > im.naturalWidth) im.parentNode.classList.add("is-portrait"); };
+      if (im.complete) mark(); else im.addEventListener("load", mark);
+    });
+    [].slice.call(doc.querySelectorAll(".hark-mark:empty")).forEach(function (m) { m.innerHTML = LOGO.replace(/SIZE/g, m.getAttribute("data-size") || "20"); });
+  }
+
+  // Gives each day of plans a toggle and opens the first day. hark-trip.css shows the toggle, and
+  // closes the other days, only on a phone.
+  function dayToggles() {
+    [].slice.call(doc.querySelectorAll(".timeline > li")).forEach(function (day, i) {
+      var what = day.querySelector(".timeline__what");
+      if (!what || !what.querySelector(".plan") || what.querySelector(".day__toggle")) return;
+      var btn = doc.createElement("button");
+      btn.type = "button";
+      btn.className = "day__toggle";
+      var label = function () {
+        var open = day.classList.contains("is-open");
+        btn.textContent = open ? "Hide details" : "Show details";
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+      if (i === 0) day.classList.add("is-open");
+      btn.addEventListener("click", function () { day.classList.toggle("is-open"); label(); });
+      label();
+      what.appendChild(btn);
+    });
+  }
+
+  function behaviors() {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var btn = doc.getElementById("theme-btn"), mq = window.matchMedia("(prefers-color-scheme: dark)");
+    try { var saved = localStorage.getItem("hark-theme"); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved); } catch (e) { /* storage blocked: follow the system theme */ }
+    function current() { var t = root.getAttribute("data-theme"); return t === "light" || t === "dark" ? t : (mq.matches ? "dark" : "light"); }
+    function label() { if (btn) btn.setAttribute("aria-label", current() === "dark" ? "Switch to light theme" : "Switch to dark theme"); }
+    if (btn) btn.addEventListener("click", function () {
+      var next = current() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("hark-theme", next); } catch (e) { /* storage blocked: the choice lasts this visit */ }
+      label();
+    });
+    label();
+
+    var seg = doc.querySelector(".seg");
+    if (seg) {
+      var links = [].slice.call(seg.querySelectorAll("a"));
+      var targets = links.map(function (a) { return doc.getElementById(a.getAttribute("href").slice(1)); });
+      var active = -2;
+      var reveal = function (i) {
+        if (i < 0) return;
+        var a = links[i];
+        var l = a.offsetLeft - 8, r = a.offsetLeft + a.offsetWidth + 8;
+        if (l < seg.scrollLeft || r > seg.scrollLeft + seg.clientWidth) seg.scrollTo({ left: l, behavior: reduce ? "auto" : "smooth" });
+      };
+      var sync = function (force) {
+        var line = window.innerHeight * 0.32, cur = -1;
+        targets.forEach(function (t, i) { if (t && !t.closest("[hidden]") && t.getBoundingClientRect().top <= line) cur = i; });
+        if (cur === active && !force) return;
+        active = cur;
+        links.forEach(function (a, i) { if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+        reveal(cur);
+      };
+      var ticking = false;
+      window.addEventListener("scroll", function () {
+        if (ticking) return; ticking = true;
+        window.requestAnimationFrame(function () { sync(false); ticking = false; });
+      }, { passive: true });
+      window.addEventListener("resize", function () { sync(true); }, { passive: true });
+      if (window.MutationObserver) new MutationObserver(function () { sync(true); }).observe(doc.body, { attributes: true, attributeFilter: ["hidden"], subtree: true });
+      if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { sync(true); });
+      sync(true);
+    }
+
+  }
+
+  function start() {
+    autoNav();
+    dayToggles();
+    behaviors();
+  }
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+
+</script>
+    <script>
+      /* © 2026 Content Mind AI. Developed by Dr Dhirendra Bagri. */
+      var DB = JSON.parse(document.getElementById("dz").textContent);
+      var S = DB.states;
+      var HI = {
+        "Andhra Pradesh": "आंध्र प्रदेश", "Arunachal Pradesh": "अरुणाचल प्रदेश", "Assam": "असम", "Bihar": "बिहार",
+        "Chhattisgarh": "छत्तीसगढ़", "Goa": "गोवा", "Gujarat": "गुजरात", "Haryana": "हरियाणा", "Himachal Pradesh": "हिमाचल प्रदेश",
+        "Jharkhand": "झारखंड", "Karnataka": "कर्नाटक", "Kerala": "केरल", "Madhya Pradesh": "मध्य प्रदेश", "Maharashtra": "महाराष्ट्र",
+        "Manipur": "मणिपुर", "Meghalaya": "मेघालय", "Mizoram": "मिज़ोरम", "Nagaland": "नागालैंड", "Odisha": "ओडिशा", "Punjab": "पंजाब",
+        "Rajasthan": "राजस्थान", "Sikkim": "सिक्किम", "Tamil Nadu": "तमिलनाडु", "Telangana": "तेलंगाना", "Tripura": "त्रिपुरा",
+        "Uttar Pradesh": "उत्तर प्रदेश", "Uttarakhand": "उत्तराखंड", "West Bengal": "पश्चिम बंगाल",
+        "Andaman & Nicobar Islands": "अंडमान और निकोबार द्वीपसमूह", "Chandigarh": "चंडीगढ़",
+        "Dadra & Nagar Haveli and Daman & Diu": "दादरा और नगर हवेली और दमन और दीव", "Jammu & Kashmir": "जम्मू और कश्मीर",
+        "Ladakh": "लद्दाख", "Lakshadweep": "लक्षद्वीप", "NCT of Delhi": "दिल्ली (एनसीटी)", "Puducherry": "पुडुचेरी"
+      };
+      var I18N = {
+        hi: {
+          present: "प्रेज़ेंटेशन मोड", exit: "बाहर निकलें", keys: "← → से राज्य बदलें", eyebrow: "132वाँ संविधान संशोधन",
+          title: "आपके राज्य को कितनी सीटें?", lsseats: "लोकसभा सीटें", cta: "अपना राज्य चुनें",
+          factsEy: "जाँचे हुए तथ्य", factsH: "बिल असल में क्या करता है",
+          calcEy: "कैलकुलेटर", calcH: "बिल से पहले और बाद में आपका राज्य", calcSub: "आबादी के हिसाब से = 824 सीटों में 2027 की अनुमानित आबादी का हिस्सा (PRS)।",
+          choose: "अपना राज्य चुनें", search: "खोजें…", now: "अभी", bill: "बिल के बाद", pop: "आबादी के हिसाब से", popNote: "2027 अनुमान",
+          ls: "लोकसभा", vs: "विधानसभा", vsNote: "अनुमानित, अंतिम राउंडिंग परिसीमन आयोग तय करेगा", noAsm: "विधानसभा नहीं",
+          noAsmNote: "इस केंद्र शासित प्रदेश में विधानसभा नहीं है", chartT: "लोकसभा सीटें: अभी, बिल के बाद, आबादी के हिसाब से",
+          more: "ज़्यादा सीटें", fewer: "कम सीटें",
+          vPlus: "बिल {s} को आबादी के हिसाब से <b>{n} ज़्यादा सीटें</b> देता है।",
+          vMinus: "बिल {s} को आबादी के हिसाब से <b>{n} कम सीटें</b> देता है।",
+          vZero: "{s} के लिए बिल और आबादी, दोनों से सीटें बराबर हैं।",
+          polEy: "राजनीतिक नज़रिया", polH: "किस राज्य ने किसे वोट दिया", polSub: "प्री-पोल गठबंधन के हिसाब से जीती लोकसभा सीटें",
+          polT: "{s}: लोकसभा नतीजे 2014 / 2019 / 2024", nda: "NDA", opp: "विपक्ष (UPA 2014/19, INDIA 2024)", oth: "अन्य",
+          na: "अलग सीट नहीं थी (J&K में शामिल)", vote24: "2024 में NDA वोट %", close24: "2024 में करीबी सीटें (5 अंक से कम)",
+          insH: "राष्ट्रीय निष्कर्ष", insNda: "NDA की जीती सीटें: नेट", insOpp: "विपक्ष की जीती सीटें: नेट",
+          insText: "2024 के नतीजों के हिसाब से, 1971 पर रुका बँटवारा उन राज्यों को आबादी से कम सीटें देता है जहाँ NDA ने ज़्यादातर सीटें जीतीं (उत्तर प्रदेश, बिहार, राजस्थान, मध्य प्रदेश), और विपक्ष की ओर झुके राज्यों (तमिलनाडु, केरल, पश्चिम बंगाल) को ज़्यादा। यह एक आँकड़ा है, किसी पक्ष का दावा नहीं।",
+          insFine: "हर राज्य का अंतर (बिल − आबादी) उसकी 2024 लोकसभा सीटों में हर पक्ष के हिस्से से गुणा किया गया। डेटा से अभी गिना गया।",
+          defH: "गठबंधन की परिभाषा",
+          riskEy: "गेरीमैंडरिंग जोखिम", riskH: "सीटें राज्यों के बीच नहीं खिसक सकतीं। राज्य के अंदर की रेखाएँ बदल सकती हैं।",
+          riskSub: "पैकिंग और क्रैकिंग राज्य के अंदर सीमाएँ खींचते समय होती है।", riskT: "{s}: जोखिम संकेतक",
+          low: "कम", med: "मध्यम", high: "ज़्यादा", indH: "सिर्फ़ संकेत",
+          riskNote: "ये सिर्फ एक संकेत है, भविष्य का exact map नहीं। असली सीमाएँ Delimitation Commission तय करेगा।",
+          riskFormula: "स्कोर = 70% × (2024 की करीबी सीटें ÷ अभी की लोकसभा सीटें, सबसे ऊँचा = 100) + 30% × (|शहरी % − 31.2|, सबसे ऊँचा = 100)।",
+          riskWhy: "स्कोर {r}/100 · करीबी सीटें {c} of {n} · शहरी {u}% (राष्ट्रीय 31.2%)",
+          gmH: "पैकिंग बनाम क्रैकिंग: वही 25 वोट, अलग नक्शे", orange: "13 नारंगी वोटर", blue: "12 नीले वोटर",
+          plan: "नक्शा", gmFine: "हर नक्शे में 5-5 वोटरों के 5 ज़िले हैं। 13–12 के साथ 5–0 मुमकिन नहीं, उसके लिए 15 वोट चाहिए; 4–1 सबसे बड़ा झुकाव है।",
+          gm41: "क्रैकिंग: नीले वोटर चार ज़िलों में बँट गए, हर जगह हार गए। नारंगी 4 ज़िले जीतता है।",
+          gm32: "लगभग संतुलित नक्शा: 13–12 वोट, 3–2 सीटें।",
+          gm14: "पैकिंग: नारंगी वोटर एक ज़िले में ठूँस दिए गए। कम वोट वाला नीला 4 ज़िले जीतता है।",
+          demEy: "जनसांख्यिकी · जनगणना 2011", demSub: "बिल के बाद प्रति लोकसभा सीट आबादी = आबादी ÷ बिल सीटें",
+          popl: "आबादी 2011", sc: "SC %", st: "ST %", urban: "शहरी %", growth: "वृद्धि 2001–11 %", perSeat: "प्रति सीट लोग (बिल के बाद)",
+          lakh: "लाख", natAvg: "राष्ट्रीय औसत: 1,210,854,977 ÷ 824 ≈ 14.7 लाख प्रति सीट।",
+          demMore: "{s} की एक सीट राष्ट्रीय औसत से {p}% <b>ज़्यादा</b> लोगों की नुमाइंदगी करेगी।",
+          demLess: "{s} की एक सीट राष्ट्रीय औसत से {p}% <b>कम</b> लोगों की नुमाइंदगी करेगी।",
+          rankEy: "रैंकिंग · सिर्फ़ राज्य", rankH: "आबादी के मुकाबले किसे फ़ायदा, किसे नुकसान", rankSub: "अंतर = बिल − आबादी। राज्य खोलने के लिए टैप करें।",
+          gainers: "सबसे ज़्यादा फ़ायदा", losers: "सबसे ज़्यादा नुकसान",
+          tblEy: "सभी 36 राज्य और केंद्र शासित प्रदेश", tblH: "पूरी तालिका", tblSub: "कॉलम पर टैप करके क्रम बदलें, पंक्ति पर टैप करके राज्य खोलें।",
+          tblFine: "N/O/X = NDA / विपक्ष / अन्य की जीती सीटें। आबादी का कुल 824 नहीं, 821 है, राउंडिंग की वजह से (PRS)।",
+          colState: "राज्य/UT", colDiff: "अंतर", colAsm: "विधानसभा", colAsm2: "+50% (लगभग)", colPop: "आबादी 2011", total: "कुल",
+          shareEy: "शेयर", shareH: "अपने राज्य का नतीजा भेजें", wa: "व्हाट्सऐप पर शेयर करें", copy: "रिज़ल्ट कॉपी करें",
+          png: "रिज़ल्ट कार्ड डाउनलोड करें", copied: "कॉपी हो गया", copyFail: "टेक्स्ट चुन लिया गया है, Ctrl+C / लंबा दबाकर कॉपी करें",
+          srcEy: "स्रोत और सावधानियाँ", srcH: "हर आँकड़ा कहाँ से आया", cavH: "डेटा से जुड़ी सावधानियाँ", discH: "डिस्क्लेमर",
+          disc: "स्वतंत्र, निष्पक्ष शैक्षिक टूल। किसी पार्टी या सरकारी संस्था से जुड़ा नहीं। अनुमान केवल अनुमान हैं।"
+        },
+        en: {
+          present: "Presentation mode", exit: "Exit", keys: "← → change state", eyebrow: "132nd Constitution Amendment",
+          title: "How many seats will your state get?", lsseats: "Lok Sabha seats", cta: "Choose your state",
+          factsEy: "Verified facts", factsH: "What the bill actually does",
+          calcEy: "Calculator", calcH: "Your state, before and after the bill", calcSub: "By population = the 2027 projected population share of 824 seats (PRS).",
+          choose: "Choose your state", search: "Search…", now: "Now", bill: "After the Bill", pop: "By population (2027)", popNote: "2027 projection",
+          ls: "Lok Sabha", vs: "Vidhan Sabha", vsNote: "approx., final rounding to be set by the Delimitation Commission", noAsm: "No assembly",
+          noAsmNote: "This UT has no legislature", chartT: "Lok Sabha seats: now, after the Bill, by population",
+          more: "more seats", fewer: "fewer seats",
+          vPlus: "The Bill gives {s} <b>{n} more seats</b> than population would.",
+          vMinus: "The Bill gives {s} <b>{n} fewer seats</b> than population would.",
+          vZero: "For {s}, the Bill and population give the same number of seats.",
+          polEy: "Political lens", polH: "Kis state ne kise vote diya", polSub: "Lok Sabha seats won, by pre-poll alliance",
+          polT: "{s}: Lok Sabha results 2014 / 2019 / 2024", nda: "NDA", opp: "Opposition (UPA 2014/19, INDIA 2024)", oth: "Others",
+          na: "Not a separate seat (counted in J&K)", vote24: "NDA vote share 2024", close24: "Close seats 2024 (under 5 pts)",
+          insH: "National insight", insNda: "NDA-held seats: net", insOpp: "Opposition-held seats: net",
+          insText: "By 2024 results, the bill's 1971 freeze gives fewer seats than population would to the states where the NDA won most seats (UP, Bihar, Rajasthan, MP), and more to opposition-leaning states (Tamil Nadu, Kerala, West Bengal). This is a finding from the data, not a claim for either side.",
+          insFine: "Each state's Diff (Bill − By population) weighted by the share of its 2024 Lok Sabha seats each side won. Computed live from the data.",
+          defH: "Alliance definitions",
+          riskEy: "Gerrymandering risk", riskH: "Seats can't move between states. Lines inside a state can.",
+          riskSub: "Packing and cracking happen when boundaries are drawn inside a state.", riskT: "{s}: risk indicator",
+          low: "Low", med: "Medium", high: "High", indH: "Indicative only",
+          riskNote: "This is only an indication, not the exact future map. The Delimitation Commission will fix the actual boundaries.",
+          riskFormula: "Score = 70% × (close seats in 2024 ÷ current LS seats, highest = 100) + 30% × (|urban % − 31.2|, highest = 100).",
+          riskWhy: "Score {r}/100 · close seats {c} of {n} · urban {u}% (national 31.2%)",
+          gmH: "Packing vs Cracking: same 25 votes, different maps", orange: "13 orange voters", blue: "12 blue voters",
+          plan: "Map", gmFine: "Every map has 5 districts of 5 voters. With 13–12, a 5–0 sweep is impossible: it needs 15 votes, so 4–1 is the biggest skew.",
+          gm41: "Cracking: blue voters are split across four districts and lose each one. Orange wins 4.",
+          gm32: "A near-proportional map: 13–12 votes, 3–2 seats.",
+          gm14: "Packing: orange voters are packed into one district. Blue, with fewer votes, wins 4.",
+          demEy: "Demography · Census 2011", demSub: "People per Lok Sabha seat after the bill = population ÷ Bill seats",
+          popl: "Population 2011", sc: "SC %", st: "ST %", urban: "Urban %", growth: "Growth 2001–11 %", perSeat: "People per seat (after Bill)",
+          lakh: "lakh", natAvg: "National average: 1,210,854,977 ÷ 824 ≈ 14.7 lakh per seat.",
+          demMore: "In {s}, one seat will represent {p}% <b>more</b> people than the national average.",
+          demLess: "In {s}, one seat will represent {p}% <b>fewer</b> people than the national average.",
+          rankEy: "Rankings · states only", rankH: "Who gains and who loses against population", rankSub: "Diff = Bill − By population. Tap a state to open it.",
+          gainers: "Top gainers", losers: "Top losers",
+          tblEy: "All 36 states and UTs", tblH: "The full table", tblSub: "Tap a column to sort, a row to open it.",
+          tblFine: "N/O/X = NDA / Opposition / Others seats won. The population total is 821, not 824, because of rounding (PRS).",
+          colState: "State/UT", colDiff: "Diff", colAsm: "Assembly", colAsm2: "+50% (approx.)", colPop: "Pop. 2011", total: "Total",
+          shareEy: "Share", shareH: "Send your state's result", wa: "Share on WhatsApp", copy: "Copy result",
+          png: "Download result card", copied: "Copied", copyFail: "Text selected: press Ctrl+C or long-press to copy",
+          srcEy: "Sources and caveats", srcH: "Where every number comes from", cavH: "Data caveats", discH: "Disclaimer",
+          disc: "Independent, non-partisan educational tool. Not affiliated with any party or government body. Projections are estimates."
+        }
+      };
+      var FACTS = {
+        hi: [
+          "हर राज्य और UT की लोकसभा सीटें <b>50%</b> बढ़ेंगी: 543 से <b>824</b>। 543 × 1.5 = 814.5; विषम सीटों वाले 19 राज्य/UT ऊपर राउंड होते हैं, जिससे 9.5 जुड़कर 824 बनता है। (PRS)",
+          "<b>850 सिर्फ़ अधिकतम सीमा है</b> (राज्यों से 815 तक, UT से 35), जो 550 से बढ़ी है। यह असल कुल नहीं है।",
+          "हर राज्य का <b>सीटों में हिस्सा 2051 तक 1971 की जनगणना पर रुका</b> रहेगा।",
+          "राज्य के अंदर <b>निर्वाचन क्षेत्रों की सीमाएँ 2011 की जनगणना</b> पर दोबारा खींची जाएँगी।",
+          "हर <b>राज्य/UT विधानसभा 50%</b> बढ़ेगी। विधानसभा का अधिकतम आकार 500 से 650 होगा।",
+          "राज्यसभा 250 पर सीमित (असल 245)। लोकसभा राज्यसभा की लगभग 3.4 गुना होगी, पहले 2.2 गुना; अनुच्छेद 108 की संयुक्त बैठक में यह मायने रखता है।",
+          "<b>1 दिसंबर 2026</b> को लोकसभा ने 132वाँ संशोधन बिल <b>363–166</b> से पास किया। राज्यसभा और आधी विधानसभाओं की मंज़ूरी बाकी है।",
+          "पहले का 131वाँ संशोधन बिल 17 अप्रैल 2026 को लोकसभा में गिरा (298–230) और 30 नवंबर 2026 को वापस लिया गया।",
+          "PRS: बिल के तहत, राष्ट्रीय औसत के मुकाबले <b>तमिलनाडु लगभग 32% ज़्यादा</b> और <b>बिहार लगभग 22% कम</b> प्रतिनिधित्व पाएगा (2027 अनुमानित आबादी)।",
+          "महिला आरक्षण अधिनियम (33%) नए परिसीमन के बाद ही लागू होगा।"
+        ],
+        en: [
+          "Every state's and UT's Lok Sabha seats rise by <b>50%</b>: 543 now becomes <b>824</b>. 543 × 1.5 = 814.5; the 19 states and UTs with an odd number of seats round up, adding 9.5, giving 824. (PRS)",
+          "<b>850 is only the maximum limit</b> (up to 815 from states and 35 from UTs), raised from 550. It is not the actual total.",
+          "Each state's <b>share of seats stays frozen on the 1971 census until 2051</b>.",
+          "<b>Constituency boundaries</b> inside each state will be redrawn on the <b>2011 census</b>.",
+          "Every <b>State/UT Assembly grows by 50%</b>. The maximum assembly size rises from 500 to 650.",
+          "Rajya Sabha stays capped at 250 (245 actual). Lok Sabha becomes about 3.4 times the Rajya Sabha, up from 2.2 times, which matters in joint sittings under Article 108.",
+          "On <b>1 December 2026</b> the Lok Sabha passed the 132nd Amendment Bill <b>363–166</b>. Rajya Sabha passage and ratification by half the state assemblies are still pending.",
+          "The earlier 131st Amendment Bill failed in the Lok Sabha on 17 April 2026 (298–230) and was withdrawn on 30 November 2026.",
+          "PRS: under the bill, <b>Tamil Nadu is about 32% over-represented</b> and <b>Bihar about 22% under-represented</b> compared with the national average (2027 projected population).",
+          "The Women's Reservation Act (33%) applies only after the new delimitation."
+        ]
+      };
+      var DEFS = {
+        hi: [
+          "NDA और विपक्ष हर साल के प्री-पोल गठबंधन हैं। 2014/2019 में विपक्ष = UPA; 2024 में INDIA, राष्ट्रीय ब्लॉक सदस्यता के हिसाब से (AITC, AAP और केरल का लेफ़्ट शामिल)।",
+          "2014 NDA = BJP, SHS, TDP, LJP, SAD, RLSP, Apna Dal, SWP, NPP, NPF, PMK, AINRC; UPA = INC, NCP, RJD, IUML, JMM, KC(M), RSP।",
+          "2019 NDA = BJP, SHS, JD(U), LJP, SAD, AD(S), AJSU, AIADMK, MNF, NDPP, NPP, RLP (= 353)। विपक्ष 96 है क्योंकि इसमें तमिलनाडु की DMK मोर्चे में जीती 4 CPI/CPI(M) सीटें शामिल हैं।",
+          "2024 NDA = आधिकारिक 293 वाली 15 पार्टियाँ; INDIA = 234।",
+          "निर्दलीय हमेशा 'अन्य' में गिने गए हैं। यह पेज किसी राज्य या समुदाय को किसी पार्टी का वोटर नहीं बताता; सिर्फ़ राज्य-स्तर के गठबंधन नतीजे दिखाता है।"
+        ],
+        en: [
+          "NDA and Opposition are the pre-poll alliances of each year. Opposition = UPA in 2014/2019; INDIA in 2024, by national bloc membership (includes AITC, AAP and the Kerala Left).",
+          "2014 NDA = BJP, SHS, TDP, LJP, SAD, RLSP, Apna Dal, SWP, NPP, NPF, PMK, AINRC; UPA = INC, NCP, RJD, IUML, JMM, KC(M), RSP.",
+          "2019 NDA = BJP, SHS, JD(U), LJP, SAD, AD(S), AJSU, AIADMK, MNF, NDPP, NPP, RLP (= 353). Opposition is 96 because it includes 4 CPI/CPI(M) seats in Tamil Nadu won within the DMK front.",
+          "2024 NDA = the 15 parties in the official 293; INDIA = 234.",
+          "Independents always count as Others. This page labels no state or community as any party's voters; it shows only state-level results by alliance."
+        ]
+      };
+      var CAV = {
+        hi: [
+          "2014/2019 में J&K में लद्दाख (कुल 6 सीटें) शामिल है; उन सालों में लद्दाख खाली है।",
+          "विधानसभा में 'NDA जीती' पिछले चुनाव की सीटें हैं, मौजूदा ताकत नहीं। सभी NDA सदस्य दल गिनें तो: अरुणाचल 54, मणिपुर 50, मेघालय 28, मिज़ोरम 12, कर्नाटक 85 (JD(S) के साथ)।",
+          "हाल के विधानसभा नतीजे (2025–2026) सार्वजनिक पेजों से जुटाए गए हैं; छापने से पहले ECI से मिलान करें।",
+          "राष्ट्रीय कुल: 2014 NDA 336 / UPA 60 / अन्य 147; 2019 NDA 353 / विपक्ष 96 / अन्य 94; 2024 NDA 293 / INDIA 234 / अन्य 16। 2024 में करीबी सीटें: देशभर में 128।",
+          "विधानसभा +50% सीटें अनुमानित हैं; अंतिम राउंडिंग परिसीमन आयोग तय करेगा। यह भविष्य का exact नक्शा नहीं है।"
+        ],
+        en: [
+          "J&K for 2014/2019 includes Ladakh (6 seats). Ladakh is blank for those years.",
+          "Assembly 'NDA won' counts seats at the last election, not current strength. Counting all NDA-member parties: Arunachal 54, Manipur 50, Meghalaya 28, Mizoram 12, Karnataka 85 (with JD(S)).",
+          "Recent assembly results (2025–2026) are compiled from public result pages and should be cross-checked with ECI before publishing.",
+          "National totals: LS 2014 NDA 336 / UPA 60 / Others 147; 2019 NDA 353 / Opp 96 / Others 94; 2024 NDA 293 / INDIA 234 / Others 16. Close seats in 2024: 128 nationally.",
+          "Assembly +50% figures are approximate; the Delimitation Commission sets the final rounding. This is not the exact future map."
+        ]
+      };
+      var SRC = [
+        ["PRS Legislative Research: seats, and the 2027 projection based on the National Commission on Population (July 2020)", "https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026"],
+        ["Election Commission of India results 2014 / 2019 / 2024, compiled from published constituency results", null],
+        ["Census of India 2011", null]
+      ];
+
+      /* ---------- state ---------- */
+      var params = new URLSearchParams(location.search);
+      var lang = params.get("lang") === "en" ? "en" : "hi";
+      var NAT_URBAN = 31.2, NAT_POP = 1210854977, NAT_PER = NAT_POP / 824;
+      var cur = 0, sortKey = "name", sortDir = 1;
+      function T(k) { return I18N[lang][k] || I18N.en[k] || k; }
+      function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }
+      function nm(st) { return lang === "hi" ? (HI[st.name] || st.name) : st.name; }
+      function fmt(n) { return Number(n).toLocaleString("en-IN"); }
+      function sgn(n) { return n > 0 ? "+" + n : String(n); }
+      function $(id) { return document.getElementById(id); }
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function countTo(el, to, dur) {
+        var from = parseFloat(el.getAttribute("data-v")) || 0; el.setAttribute("data-v", to);
+        var dec = to % 1 ? 1 : 0;
+        if (reduce) { el.textContent = to.toFixed(dec); return; }
+        var t0 = performance.now(); dur = dur || 600;
+        (function step(t) {
+          var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = (from + (to - from) * e).toFixed(dec);
+          if (p < 1) requestAnimationFrame(step);
+        })(t0);
+      }
+
+      /* risk score per spec §4.4 */
+      var maxClose = Math.max.apply(null, S.map(function (s) { return s.close_seats_2024 / s.now; }));
+      var maxUrb = Math.max.apply(null, S.map(function (s) { return Math.abs(s.census2011.urban_pct - NAT_URBAN); }));
+      S.forEach(function (s) {
+        s.risk = Math.round(70 * (s.close_seats_2024 / s.now) / maxClose + 30 * Math.abs(s.census2011.urban_pct - NAT_URBAN) / maxUrb);
+        s.perSeat = s.census2011.population / s.bill;
+      });
+      function riskLevel(r) { return r < 34 ? "low" : r < 67 ? "med" : "high"; }
+
+      /* national insight, recomputed from data */
+      var insN = 0, insO = 0;
+      S.forEach(function (s) {
+        var l = s.ls["2024"], t = l.nda + l.opp + l.oth;
+        if (t) { insN += s.bill_minus_population * l.nda / t; insO += s.bill_minus_population * l.opp / t; }
+      });
+
+      /* ---------- static text ---------- */
+      function renderStatic() {
+        document.documentElement.lang = lang;
+        [].forEach.call(document.querySelectorAll("[data-i]"), function (el) { el.textContent = T(el.getAttribute("data-i")); });
+        $("lang-hi").setAttribute("aria-pressed", lang === "hi"); $("lang-en").setAttribute("aria-pressed", lang === "en");
+        $("state-q").placeholder = T("search");
+        $("facts-list").innerHTML = FACTS[lang].map(function (f) { return "<li><span>" + f + "</span></li>"; }).join("");
+        $("defs").innerHTML = DEFS[lang].map(function (f) { return "<li>" + f + "</li>"; }).join("");
+        $("cav-list").innerHTML = CAV[lang].map(function (f) { return "<li>" + f + "</li>"; }).join("");
+        $("src-list").innerHTML = SRC.map(function (s) {
+          return "<li>" + s[0] + (s[1] ? ': <a class="link" href="' + s[1] + '" target="_blank" rel="noopener">' + s[1] + "</a>" : "") + "</li>";
+        }).join("") + DB.sources.map(function (u) {
+          var m = u.match(/^(\S+)(.*)$/), url = m[1];
+          return url.indexOf("<") < 0 ? '<li><a class="link" href="' + url + '" target="_blank" rel="noopener">' + url + "</a>" + m[2] + "</li>" : "<li>" + u.replace(/</g, "&lt;") + "</li>";
+        }).join("");
+        $("ins-figs").innerHTML =
+          '<div class="x-tile x-tile--bill"><span class="x-tile__label">' + T("insNda") + '</span><span class="x-tile__fig x-down">' + (insN > 0 ? "+" : "−") + Math.abs(insN).toFixed(1) + "</span></div>" +
+          '<div class="x-tile x-tile--vs"><span class="x-tile__label">' + T("insOpp") + '</span><span class="x-tile__fig x-up">' + (insO > 0 ? "+" : "−") + Math.abs(insO).toFixed(1) + "</span></div>";
+        $("ins-text").textContent = T("insText");
+        $("pol-legend").innerHTML = [["n", "var(--x-saffron)", "nda"], ["o", "var(--x-blue)", "opp"], ["x", "var(--x-grey)", "oth"]].map(function (l) {
+          return '<span><i style="background:' + l[1] + '"></i>' + T(l[2]) + "</span>";
+        }).join("");
+        fillSelect(); renderRank(); renderTable(); renderPlans();
+      }
+      /* ---------- calculator ---------- */
+      function fillSelect() {
+        var q = $("state-q").value.trim().toLowerCase(), sel = $("state-sel");
+        sel.innerHTML = S.map(function (s, i) {
+          var hit = !q || s.name.toLowerCase().indexOf(q) >= 0 || (HI[s.name] || "").indexOf(q) >= 0;
+          return hit || i === cur ? '<option value="' + i + '"' + (i === cur ? " selected" : "") + ">" + nm(s) + (s.type === "UT" ? " (UT)" : "") + "</option>" : "";
+        }).join("");
+      }
+      function bar(label, v, max, color) {
+        return '<div class="x-bar"><span>' + label + '</span><div class="x-bar__track"><div class="x-bar__fill" style="width:' + (v / max * 100) + "%;background:" + color + '"></div></div><span class="x-bar__val">' + v + "</span></div>";
+      }
+      function select(i, scroll) {
+        cur = (i + S.length) % S.length;
+        render();
+        var p = new URLSearchParams(location.search); p.set("state", S[cur].name); if (lang === "en") p.set("lang", "en"); else p.delete("lang");
+        try { history.replaceState(null, "", "?" + p.toString() + location.hash); } catch (e) {}
+        if (scroll) $("calc").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+      }
+      function render() {
+        var s = S[cur], n = nm(s), d = s.bill_minus_population;
+        fillSelect();
+        var h = $("st-name"); h.textContent = n; h.classList.remove("x-fade"); void h.offsetWidth; h.classList.add("x-fade");
+        countTo($("t-now"), s.now); countTo($("t-bill"), s.bill); countTo($("t-pop"), s.by_population_824);
+        var vs = $("t-vs");
+        if (s.assembly.seats) {
+          vs.classList.remove("x-small"); vs.setAttribute("data-v", vs.getAttribute("data-v") === "x" ? 0 : vs.getAttribute("data-v"));
+          countTo(vs, s.assembly.seats * 1.5);
+          $("t-vs-note").textContent = s.assembly.seats + " → ×1.5 · " + T("vsNote");
+        } else { vs.classList.add("x-small"); vs.setAttribute("data-v", "x"); vs.textContent = T("noAsm"); $("t-vs-note").textContent = T("noAsmNote"); }
+        var v = $("verdict");
+        v.className = "x-verdict " + (d > 0 ? "is-plus" : d < 0 ? "is-minus" : "");
+        v.innerHTML = fill(T(d > 0 ? "vPlus" : d < 0 ? "vMinus" : "vZero"), { s: n, n: Math.abs(d) });
+        var mx = Math.max(s.now, s.bill, s.by_population_824);
+        $("ls-bars").innerHTML = bar(T("now"), s.now, mx, "var(--x-grey)") + bar(T("bill"), s.bill, mx, "var(--x-saffron)") + bar(T("pop"), s.by_population_824, mx, "var(--x-green)");
+
+        /* politics */
+        $("pol-title").textContent = fill(T("polT"), { s: n });
+        $("pol-bars").innerHTML = ["2014", "2019", "2024"].map(function (y) {
+          var l = s.ls[y];
+          if (l.nda === null) return '<div class="x-bar"><span>' + y + '</span><span class="muted">' + T("na") + "</span><span></span></div>";
+          var t = l.nda + l.opp + l.oth;
+          return '<div class="x-bar"><span>' + y + '</span><div class="x-stack" role="img" aria-label="' + y + ": NDA " + l.nda + ", " + T("opp") + " " + l.opp + ", " + T("oth") + " " + l.oth + '">' +
+            '<span class="n" style="flex-grow:' + l.nda + '">' + (l.nda / t > 0.08 ? l.nda : "") + "</span>" +
+            '<span class="o" style="flex-grow:' + l.opp + '">' + (l.opp / t > 0.08 ? l.opp : "") + "</span>" +
+            '<span class="x" style="flex-grow:' + l.oth + '">' + (l.oth / t > 0.08 ? l.oth : "") + "</span>" +
+            '</div><span class="x-bar__val">' + l.nda + "/" + l.opp + "/" + l.oth + "</span></div>";
+        }).join("");
+        $("pol-stats").innerHTML =
+          '<div class="stat"><span class="stat__fig">' + s.nda_vote_share_2024 + '%</span><span class="stat__label">' + T("vote24") + "</span></div>" +
+          '<div class="stat"><span class="stat__fig">' + s.close_seats_2024 + " / " + s.now + '</span><span class="stat__label">' + T("close24") + "</span></div>";
+
+        /* risk */
+        var lv = riskLevel(s.risk);
+        $("risk-title").textContent = fill(T("riskT"), { s: n });
+        $("risk-level").textContent = T(lv);
+        $("risk-level").style.color = lv === "low" ? "var(--x-green-text)" : lv === "med" ? "#e8c547" : "var(--x-red)";
+        $("risk-pin").style.left = Math.max(1, Math.min(99, s.risk)) + "%";
+        $("risk-meter").setAttribute("aria-label", s.risk + "/100, " + T(lv));
+        $("risk-why").textContent = fill(T("riskWhy"), { r: s.risk, c: s.close_seats_2024, n: s.now, u: s.census2011.urban_pct });
+        $("risk-note").textContent = T("riskNote");
+
+        /* demography */
+        var c = s.census2011, ps = s.perSeat, diffPct = Math.round((ps / NAT_PER - 1) * 100);
+        $("dem-h").textContent = n;
+        $("dem-sub").textContent = T("demSub");
+        $("dem-stats").innerHTML = [
+          [fmt(c.population), T("popl")], [c.sc_pct + "%", T("sc")], [c.st_pct + "%", T("st")],
+          [c.urban_pct + "%", T("urban")], [c.growth_2001_11_pct + "%", T("growth")],
+          [(ps / 1e5).toFixed(1) + " " + T("lakh"), T("perSeat")]
+        ].map(function (x) { return '<div class="stat"><span class="stat__fig">' + x[0] + '</span><span class="stat__label">' + x[1] + "</span></div>"; }).join("");
+        $("dem-compare").className = "x-verdict " + (diffPct > 0 ? "is-minus" : diffPct < 0 ? "is-plus" : "");
+        $("dem-compare").innerHTML = (diffPct ? fill(T(diffPct > 0 ? "demMore" : "demLess"), { s: n, p: Math.abs(diffPct) }) + " " : "") + T("natAvg");
+
+        /* table highlight + share */
+        [].forEach.call(document.querySelectorAll("#tbl-body tr"), function (tr) { tr.classList.toggle("is-highlight", +tr.getAttribute("data-i") === cur); });
+        renderShare();
+      }
+
+      /* ---------- rankings ---------- */
+      function renderRank() {
+        var st = S.map(function (s, i) { return { s: s, i: i }; }).filter(function (x) { return x.s.type === "State"; });
+        st.sort(function (a, b) { return b.s.bill_minus_population - a.s.bill_minus_population; });
+        function row(x, k) {
+          var d = x.s.bill_minus_population;
+          return '<li><button type="button" data-sel="' + x.i + '"><em>' + (k + 1) + "</em><span>" + nm(x.s) + '</span><strong class="' + (d > 0 ? "x-up" : "x-down") + '">' + sgn(d) + "</strong></button></li>";
+        }
+        $("rank-up").innerHTML = st.filter(function (x) { return x.s.bill_minus_population > 0; }).slice(0, 8).map(row).join("");
+        $("rank-down").innerHTML = st.filter(function (x) { return x.s.bill_minus_population < 0; }).reverse().slice(0, 8).map(row).join("");
+      }
+      /* ---------- full table ---------- */
+      function nox(l) { return l.nda === null ? "–" : l.nda + "/" + l.opp + "/" + l.oth; }
+      function COLS() {
+        return [
+          ["name", T("colState"), function (s) { return nm(s); }, function (s) { return nm(s); }],
+          ["now", T("now"), function (s) { return s.now; }],
+          ["bill", T("bill"), function (s) { return s.bill; }],
+          ["pop", T("pop"), function (s) { return s.by_population_824; }],
+          ["diff", T("colDiff"), function (s) { return s.bill_minus_population; }, function (s) { return sgn(s.bill_minus_population); }],
+          ["l14", "LS 2014 N/O/X", function (s) { return s.ls["2014"].nda === null ? -1 : s.ls["2014"].nda; }, function (s) { return nox(s.ls["2014"]); }],
+          ["l19", "LS 2019", function (s) { return s.ls["2019"].nda === null ? -1 : s.ls["2019"].nda; }, function (s) { return nox(s.ls["2019"]); }],
+          ["l24", "LS 2024", function (s) { return s.ls["2024"].nda; }, function (s) { return nox(s.ls["2024"]); }],
+          ["vote", "NDA % 24", function (s) { return s.nda_vote_share_2024; }],
+          ["close", lang === "hi" ? "करीबी 24" : "Close 24", function (s) { return s.close_seats_2024; }],
+          ["asm", T("colAsm"), function (s) { return s.assembly.seats || 0; }, function (s) { return s.assembly.seats || "–"; }],
+          ["asm2", T("colAsm2"), function (s) { return s.assembly.seats || 0; }, function (s) { return s.assembly.seats ? s.assembly.seats * 1.5 : "–"; }],
+          ["ndaw", lang === "hi" ? "NDA जीती (वर्ष)" : "NDA won (year)", function (s) { return s.assembly.nda_seats || 0; }, function (s) { return s.assembly.nda_seats === null ? "–" : s.assembly.nda_seats + " (" + s.assembly.last_election + ")"; }],
+          ["rule", lang === "hi" ? "अभी सरकार" : "Ruling now", function (s) { return s.assembly.ruling; }],
+          ["popn", T("colPop"), function (s) { return s.census2011.population; }, function (s) { return fmt(s.census2011.population); }],
+          ["sc", "SC %", function (s) { return s.census2011.sc_pct; }],
+          ["st", "ST %", function (s) { return s.census2011.st_pct; }],
+          ["urb", T("urban"), function (s) { return s.census2011.urban_pct; }],
+          ["gr", T("growth"), function (s) { return s.census2011.growth_2001_11_pct; }]
+        ];
+      }
+      function renderTable() {
+        var cols = COLS(), col = cols.filter(function (c) { return c[0] === sortKey; })[0] || cols[0];
+        $("tbl-head").innerHTML = cols.map(function (c) {
+          var on = c[0] === sortKey;
+          return '<th scope="col"><button type="button" class="x-sort" data-sort="' + c[0] + '"' + (on ? ' aria-sort="' + (sortDir > 0 ? "ascending" : "descending") + '"' : "") + ">" + c[1] + (on ? (sortDir > 0 ? " ▲" : " ▼") : "") + "</button></th>";
+        }).join("");
+        var rows = S.map(function (s, i) { return i; });
+        rows.sort(function (a, b) {
+          var x = col[2](S[a]), y = col[2](S[b]);
+          return (typeof x === "string" ? x.localeCompare(y) : x - y) * sortDir;
+        });
+        $("tbl-body").innerHTML = rows.map(function (i) {
+          var s = S[i];
+          return '<tr data-i="' + i + '"' + (i === cur ? ' class="is-highlight"' : "") + ">" + cols.map(function (c, k) {
+            var v = (c[3] || c[2])(s);
+            if (!k) return '<th scope="row">' + v + "<small>" + (s.type === "UT" ? "UT" : "") + "</small></th>";
+            var cls = k <= 4 ? "num" : k === 13 ? "muted" : "";
+            if (k === 4) cls += s.bill_minus_population > 0 ? " x-up" : s.bill_minus_population < 0 ? " x-down" : "";
+            return '<td class="' + cls + '" data-label="' + c[1] + '">' + v + "</td>";
+          }).join("") + "</tr>";
+        }).join("");
+        function sum(f) { return S.reduce(function (a, s) { return a + (f(s) || 0); }, 0); }
+        function lsum(y) { return sum(function (s) { return s.ls[y].nda; }) + "/" + sum(function (s) { return s.ls[y].opp; }) + "/" + sum(function (s) { return s.ls[y].oth; }); }
+        var tot = [sum(function (s) { return s.now; }), sum(function (s) { return s.bill; }), sum(function (s) { return s.by_population_824; }), sgn(sum(function (s) { return s.bill_minus_population; })),
+          lsum("2014"), lsum("2019"), lsum("2024"), "", sum(function (s) { return s.close_seats_2024; }),
+          sum(function (s) { return s.assembly.seats; }), sum(function (s) { return s.assembly.seats; }) * 1.5, "", "", fmt(sum(function (s) { return s.census2011.population; })), "", "", "", ""];
+        $("tbl-foot").innerHTML = '<tr><th scope="row">' + T("total") + "</th>" + tot.map(function (v, k) { return '<td class="num" data-label="' + cols[k + 1][1] + '">' + v + "</td>"; }).join("") + "</tr>";
+      }
+
+      /* ---------- packing vs cracking ---------- */
+      var VOTERS = "OOOOOBOOOBBBOBOOBBOOBBBBB";
+      var PLANS = [["4–1", "0000102221223113333144444", "gm41"], ["3–2", "0112200112300123334234444", "gm32"], ["1–4", "0000011233122341233412444", "gm14"]];
+      var plan = 0, gmTimer = null;
+      $("gm-grid").innerHTML = VOTERS.split("").map(function (v) { return '<div class="x-cell ' + (v === "O" ? "o" : "b") + '"><i></i></div>'; }).join("");
+      function renderPlans() {
+        $("gm-plans").innerHTML = PLANS.map(function (p, i) { return '<button type="button" class="btn" data-plan="' + i + '" aria-pressed="' + (i === plan) + '">' + T("plan") + " " + (i + 1) + ": " + p[0] + "</button>"; }).join("");
+        showPlan(plan);
+      }
+      function showPlan(i) {
+        plan = i;
+        var lab = PLANS[i][1], cells = $("gm-grid").children, wins = {}, o = 0, b = 0;
+        for (var d = 0; d < 5; d++) { var c = 0; for (var k = 0; k < 25; k++) if (+lab[k] === d && VOTERS[k] === "O") c++; wins[d] = c >= 3 ? "o" : "b"; wins[d] === "o" ? o++ : b++; }
+        for (var k = 0; k < 25; k++) {
+          var r = Math.floor(k / 5), cc = k % 5, me = lab[k], st = cells[k].style;
+          st.borderTopWidth = r && lab[k - 5] !== me ? "2px" : "0";
+          st.borderBottomWidth = r < 4 && lab[k + 5] !== me ? "2px" : "0";
+          st.borderLeftWidth = cc && lab[k - 1] !== me ? "2px" : "0";
+          st.borderRightWidth = cc < 4 && lab[k + 1] !== me ? "2px" : "0";
+          cells[k].classList.toggle("win-o", wins[me] === "o"); cells[k].classList.toggle("win-b", wins[me] === "b");
+        }
+        $("gm-score").innerHTML = '<span class="o">' + o + '</span>–<span class="b">' + b + "</span>";
+        $("gm-text").textContent = T(PLANS[i][2]);
+        [].forEach.call(document.querySelectorAll("[data-plan]"), function (bt) { bt.setAttribute("aria-pressed", +bt.getAttribute("data-plan") === i); });
+      }
+      function autoplay() {
+        if (reduce) return;
+        gmTimer = setInterval(function () { showPlan((plan + 1) % 3); }, 3200);
+      }
+
+      /* ---------- share ---------- */
+      function pageUrl() { if (location.protocol === "file:") return window.SHARE_URL || ""; return location.origin && location.origin !== "null" ? location.origin + location.pathname + "?state=" + encodeURIComponent(S[cur].name) : location.href; }
+      function shareText() {
+        var s = S[cur];
+        return "Delimitation Bill 2026: " + nm(s) + " Lok Sabha seats now " + s.now + ", after the Bill " + s.bill + ", by population " + s.by_population_824 + (pageUrl() ? ". Check your state: " + pageUrl() : ".") + " by Content Mind AI";
+      }
+      function renderShare() {
+        var t = shareText();
+        $("share-text").value = t;
+        $("wa-link").href = "https://wa.me/?text=" + encodeURIComponent(t);
+      }
+      function toast(m) { $("toast").textContent = m; setTimeout(function () { $("toast").textContent = ""; }, 3000); }
+      function copyResult() {
+        var t = shareText(), ta = $("share-text");
+        function fallback() {
+          ta.focus(); ta.select();
+          var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+          toast(ok ? T("copied") : T("copyFail"));
+        }
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { toast(T("copied")); }, fallback);
+        else fallback();
+      }
+      function downloadCard() {
+        var s = S[cur], c = document.createElement("canvas"); c.width = c.height = 1080;
+        var g = c.getContext("2d"), F = '"Geist", "Noto Sans Devanagari", sans-serif';
+        g.fillStyle = "#0B1220"; g.fillRect(0, 0, 1080, 1080);
+        g.fillStyle = "#FF9933"; g.fillRect(0, 0, 1080, 18); g.fillStyle = "#ffffff"; g.fillRect(0, 18, 1080, 18); g.fillStyle = "#138808"; g.fillRect(0, 36, 1080, 18);
+        g.textAlign = "center"; g.fillStyle = "#b8c0cf"; g.font = "500 40px " + F; g.fillText("Delimitation Bill 2026 · Lok Sabha", 540, 150);
+        g.fillStyle = "#ffffff"; g.font = "600 84px " + F; g.fillText(nm(s), 540, 270, 980);
+        var cols = [[T("now"), s.now, "#ffffff"], [T("bill"), s.bill, "#FF9933"], [T("pop"), s.by_population_824, "#5ccf66"]];
+        cols.forEach(function (x, i) {
+          var cx = 200 + i * 340;
+          g.fillStyle = "#16213a"; g.beginPath(); if (g.roundRect) g.roundRect(cx - 155, 340, 310, 360, 32); else g.rect(cx - 155, 340, 310, 360); g.fill();
+          g.fillStyle = x[2]; g.font = "600 170px " + F; g.fillText(String(x[1]), cx, 580);
+          g.fillStyle = "#b8c0cf"; g.font = "500 34px " + F; g.fillText(x[0], cx, 650, 290);
+        });
+        var d = s.bill_minus_population;
+        g.fillStyle = d > 0 ? "#5ccf66" : d < 0 ? "#ff6b6b" : "#ffffff"; g.font = "500 46px " + F;
+        g.fillText(d === 0 ? fill(T("vZero"), { s: nm(s) }).replace(/<[^>]+>/g, "") : fill(T(d > 0 ? "vPlus" : "vMinus"), { s: nm(s), n: Math.abs(d) }).replace(/<[^>]+>/g, ""), 540, 800, 1000);
+        g.fillStyle = "#b8c0cf"; g.font = "400 30px " + F; g.fillText("PRS Legislative Research · 2027 projection", 540, 870);
+        g.fillStyle = "#ffffff66"; g.font = "500 34px " + F; g.fillText("Content Mind AI · Dr Dhirendra Bagri", 540, 1010);
+        var a = document.createElement("a");
+        a.download = "delimitation-2026-" + s.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png";
+        a.href = c.toDataURL("image/png"); document.body.appendChild(a); a.click(); a.remove();
+      }
+
+      /* ---------- events ---------- */
+      $("state-sel").addEventListener("change", function () { select(+this.value); });
+      $("state-q").addEventListener("input", function () {
+        fillSelect();
+        var q = this.value.trim().toLowerCase(); if (!q) return;
+        for (var i = 0; i < S.length; i++) if (S[i].name.toLowerCase().indexOf(q) >= 0 || (HI[S[i].name] || "").indexOf(q) >= 0) { if (i !== cur) select(i); break; }
+      });
+      document.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-sel]"); if (b) { select(+b.getAttribute("data-sel"), true); return; }
+        var so = e.target.closest("[data-sort]");
+        if (so) { var k = so.getAttribute("data-sort"); sortDir = k === sortKey ? -sortDir : (k === "name" ? 1 : -1); sortKey = k; renderTable(); return; }
+        var tr = e.target.closest("#tbl-body tr"); if (tr) { select(+tr.getAttribute("data-i"), true); return; }
+        var pl = e.target.closest("[data-plan]"); if (pl) { clearInterval(gmTimer); showPlan(+pl.getAttribute("data-plan")); }
+      });
+      function setLang(l) { lang = l; renderStatic(); select(cur); }
+      $("lang-hi").addEventListener("click", function () { setLang("hi"); });
+      $("lang-en").addEventListener("click", function () { setLang("en"); });
+      $("copy-btn").addEventListener("click", copyResult);
+      $("png-btn").addEventListener("click", downloadCard);
+      function present(on) { document.body.classList.toggle("x-present", on); if (on) $("calc").scrollIntoView(); }
+      $("present-btn").addEventListener("click", function () { present(true); });
+      $("exit-btn").addEventListener("click", function () { present(false); });
+      document.addEventListener("keydown", function (e) {
+        if (!document.body.classList.contains("x-present")) return;
+        if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); select(cur + 1); }
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); select(cur - 1); }
+        else if (e.key === "Escape") present(false);
+      });
+
+      /* ---------- start ---------- */
+      (function () {
+        var q = (params.get("state") || "Rajasthan").toLowerCase().replace(/[-_+]/g, " ");
+        var i = S.findIndex(function (s) { return s.name.toLowerCase() === q || s.name.toLowerCase().replace(/[^a-z ]/g, "").replace(/\s+/g, " ") === q || HI[s.name] === params.get("state"); });
+        if (i < 0) i = S.findIndex(function (s) { return s.name.toLowerCase().indexOf(q) === 0; });
+        cur = i < 0 ? S.findIndex(function (s) { return s.name === "Rajasthan"; }) : i;
+        renderStatic(); render();
+        countTo($("ctr-from"), 543, 600); $("ctr-to").setAttribute("data-v", 543); countTo($("ctr-to"), 824, 1600);
+        autoplay();
+      })();
+    </script>
+  </body>
+</html>
